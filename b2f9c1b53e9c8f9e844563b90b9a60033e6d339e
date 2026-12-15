@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "N26140820",
+ "email": "vickyyyyy2525@gmail.com",
+ "head": "b2f9c1b53e9c8f9e844563b90b9a60033e6d339e",
+ "base": "dcc465addfac5e6d526c7486ec47d2c0d2febb05",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala"
+ ],
+ "change_sha256": "d47ff888cf2252341fca3cb3f44186d8da69735dad2b5ded889973e53eaadd39",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 283,
+   "exercise": "3.1",
+   "quote": "  io.csr.write   := io.csr.cmd.valid && writes && !io.csr.illegal && !trap_taken",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "When an interrupt fires (trap_taken is true) on a valid CSRRW instruction (cmd.valid and writes are true, illegal is false), this expression evaluates to false so the preempted instruction does not modify CSR state. Without the trap_taken or illegal guards, CsrSpec or T3TrapSpec fails because a trapped or read-only CSR write corrupts registers."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+   "line": 207,
+   "exercise": "3.10",
+   "quote": "  completes := fetched && !take_interrupt && memory.io.done && execute.io.done && wfi_done",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "All five conditions must hold simultaneously so an instruction finishes only when fetched, not preempted by take_interrupt, and finished with memory.io.done, execute.io.done, and wfi_done. Omitting !take_interrupt or wfi_done would let an interrupted instruction commit or retire a WFI early before csr.io.irq.wake wakes it."
+  }
+ ],
+ "answered_at": "2026-12-15T20:34:49+0800"
+}
