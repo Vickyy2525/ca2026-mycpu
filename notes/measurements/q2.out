@@ -1,0 +1,2 @@
+  PREDICT T1.Q2: notes/t1-q2.md at 0344fa43fc, pushed
+/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t1/Vsim +elf=../build/sw/mycpu/rv32i/quicksort.elf +max-cycles=500000000 +stamp='id=N26140820 email=vickyyyyy2525@gmail.com head=0344fa43fc4c nonce=52e70205ed1e pred=T1.Q2@0344fa43fc' +retire-log=../notes/measurements/q2.log

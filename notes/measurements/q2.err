@@ -1,0 +1,2 @@
+sim: halted: cause=5 (bad-address) pc=0x80000194 cycles=820 instret=819
+make: *** [../sim/task.mk:184: sim] Error 69

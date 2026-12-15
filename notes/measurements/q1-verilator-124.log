@@ -1,0 +1,6 @@
+  PREDICT T1.Q1: notes/t1-q1.md at 0344fa43fc, pushed
+  TOPGEN   singleCycle/runMain mycpu.singlecycle.Emit /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t1/gen uartDivider=124
+  PREDICT T1.Q1: notes/t1-q1.md at 0344fa43fc, pushed
+  VERILATE /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t1/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  PREDICT T1.Q1: notes/t1-q1.md at 0344fa43fc, pushed

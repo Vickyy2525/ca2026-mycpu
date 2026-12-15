@@ -1,0 +1,11 @@
+  PREDICT T1.Q1: notes/t1-q1.md at 0344fa43fc, pushed
+/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t1/Vsim +elf=../build/uart/sw/mycpu/rv32i/strings.elf +max-cycles=500000000 +stamp='id=N26140820 email=vickyyyyy2525@gmail.com head=0344fa43fc4c nonce=8c6f3c18342f pred=T1.Q1@0344fa43fc'
+strings: .rodata is loaded
+0: alpha (5 bytes)
+1: bravo (5 bytes)
+2: charlie (7 bytes)
+3: delta (5 bytes)
+4: echo (4 bytes)
+snprintf: alpha-echo
+checksum=0x8d1ff097
+   42|42   |00042|beef|BEEF|z|%|-1234567890123|18446744073709551615

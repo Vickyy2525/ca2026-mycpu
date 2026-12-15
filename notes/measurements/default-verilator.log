@@ -1,0 +1,3 @@
+  TOPGEN   singleCycle/runMain mycpu.singlecycle.Emit /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t1/gen uartDivider=16
+  VERILATE /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t1/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
