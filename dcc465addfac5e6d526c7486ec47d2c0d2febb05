@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "N26140820",
+ "email": "vickyyyyy2525@gmail.com",
+ "head": "dcc465addfac5e6d526c7486ec47d2c0d2febb05",
+ "base": "4449eef3d36795e19251deeba193cc359169b79d",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "fe868685bf37dd142524b70bc381c2c974aa732d056622417530c396cc67fa6d",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+   "line": 217,
+   "exercise": "2.1",
+   "quote": "  private def mPattern(funct3: Int): BitPat =",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This helper constructs the 32-bit BitPat mask for each RV32M instruction by fixing funct7, funct3, and Opcode.Op while leaving register fields as don't-cares. It shapes the combinational decode gates at elaboration so incoming instructions are matched during the fetch and decode cycle, driving DecodeEntry and output signals like ctrl.legal and ctrl.mul_op."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 218,
+   "exercise": "2.5",
+   "quote": "    switch(state) {",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Using switch(state) inside the otherwise branch dispatches mutually exclusive state transitions over the DivState enum only when kill is inactive. Placing it outside the kill guard or using independent if blocks would allow an active division to advance or accept requests on req.fire during an abort cycle instead of resetting cleanly to DivState.Idle."
+  }
+ ],
+ "answered_at": "2026-12-15T17:41:39+0800"
+}
