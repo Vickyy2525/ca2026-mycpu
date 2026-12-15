@@ -38,6 +38,7 @@ perf       privileged T3
 q3-hpm     privileged T3
 q2-lnnu    privileged T4
 q3-mcycle  privileged T4
+q3-putc    privileged T5
 vgatest    vga      T5
 nyancat    vga      T5
 qrcode-vga vga      T5

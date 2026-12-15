@@ -1,0 +1,5 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/software'
+/Users/chi/riscv/toolchain/bin/riscv-none-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -O2 -ffreestanding -nostdlib -nostdinc -isystem runtime/include -static -std=gnu11 -Wall -MD -MP -DMYCPU    -Iprograms/q3-putc -c programs/q3-putc/main.c -o ../build/sw/mycpu/rv32im_zicsr/obj/q3-putc/main.o
+/Users/chi/riscv/toolchain/bin/riscv-none-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -nostdlib -static -T runtime/link.ld -Wl,--no-warn-rwx-segments -Wl,-Map=../build/sw/mycpu/rv32im_zicsr/q3-putc.map -o ../build/sw/mycpu/rv32im_zicsr/q3-putc.elf ../build/sw/mycpu/rv32im_zicsr/obj/runtime/crt0.o ../build/sw/mycpu/rv32im_zicsr/obj/q3-putc/main.o  ../build/sw/mycpu/rv32im_zicsr/obj/runtime/libc.o ../build/sw/mycpu/rv32im_zicsr/obj/runtime/printf.o ../build/sw/mycpu/rv32im_zicsr/obj/runtime/uart.o ../build/sw/mycpu/rv32im_zicsr/obj/runtime/platform_mycpu.o -lgcc
+/Users/chi/riscv/toolchain/bin/riscv-none-elf-objdump -d ../build/sw/mycpu/rv32im_zicsr/q3-putc.elf > ../build/sw/mycpu/rv32im_zicsr/q3-putc.dis
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/software'

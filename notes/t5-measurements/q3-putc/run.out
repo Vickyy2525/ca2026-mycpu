@@ -1,0 +1,9 @@
+q3-putc: PUTC addr 0x10001004 RAM cell 0x80001f94 N 128
+ABCDEFGHIJKLMNOPABCDEFGHIJKLMNOPABCDEFGHIJKLMNOPABCDEFGHIJKLMNOPABCDEFGHIJKLMNOPABCDEFGHIJKLMNOPABCDEFGHIJKLMNOPABCDEFGHIJKLMNOPq3-putc: PUTC N 128
+q3-putc: mcycle 1291 minstret 647 cpi_x1000 1995
+q3-putc: hpm1 0 hpm2 128 hpm3 0 hpm4 0 hpm5 256 hpm6 128 hpm7 256 hpm8 4
+q3-putc: cycles_per_store_x100 1008
+q3-putc: RAM N 128
+q3-putc: mcycle 905 minstret 389 cpi_x1000 2326
+q3-putc: hpm1 0 hpm2 128 hpm3 0 hpm4 0 hpm5 256 hpm6 128 hpm7 128 hpm8 4
+q3-putc: cycles_per_store_x100 707

@@ -1,0 +1,14 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+task  variant      arch          benchmark         cycles   instret  cpi    score  score_unit         run_cycles  run_instret  run_cpi  exit  hpm_cycles  hpm_instret  hpm1    hpm2    hpm3  hpm4    hpm5    hpm6    hpm7    hpm8
+T5    EarlyBranch  rv32im_zicsr  dhrystone         441042   243020   1.815  645    DMIPS/MHz*1000     498813      273310       1.825    0     441090      243041       0       43509   0     35000   23009   43509   96503   28
+T5    EarlyBranch  rv32im_zicsr  duremark          1686780  921133   1.831  11856  DureMark/MHz*1000  1728351     941379       1.836    0     1687001     921147       0       142033  0     163009  130619  142033  330135  58
+T5    EarlyBranch  rv32im_zicsr  qrcode-table-L    1117811  630122   1.774  -      -                  5758403     3217163      1.790    0     1117833     630138       92174   83410   0     106436  75559   83410   130082  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-table-M    1130118  637716   1.772  -      -                  5758403     3217163      1.790    0     1130140     637732       92548   83770   0     106402  75975   83770   133679  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-table-Q    1478932  825486   1.792  -      -                  5758403     3217163      1.790    0     1478954     825502       133824  108706  0     139760  99156   108706  171972  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-table-H    1842356  1023198  1.801  -      -                  5758403     3217163      1.790    0     1842378     1023214      176936  134044  0     174400  122895  134044  210855  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-bitwise-L  1198092  695003   1.724  -      -                  6228555     3599025      1.731    0     1198114     695019       92173   93366   0     105467  84652   93366   127403  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-bitwise-M  1264873  746678   1.694  -      -                  6228555     3599025      1.731    0     1264895     746694       92547   100215  0     104872  90764   100215  129769  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-bitwise-Q  1628329  946013   1.721  -      -                  6228555     3599025      1.731    0     1628351     946029       133823  126946  0     138126  115650  126946  167743  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-bitwise-H  1953323  1114075  1.753  -      -                  6228555     3599025      1.731    0     1953345     1114091      176935  147078  0     173104  134623  147078  207480  34
+bench-run: wrote ../build/q1.csv
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'

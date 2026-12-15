@@ -1,0 +1,7 @@
+PUTC store bus walkthrough (first transaction to 0x10001004)
+cycle  aw.v/r/addr           w.v/r/data/strb      b.v/r/resp  notes
+  173  1/1/10001004  1/1/00000071/f  0/1/0  AW+W fire
+  174  0/0/10001004  0/0/00000071/f  0/1/0  MemPortSlave -> SimCtrl (device cycle)
+  175  0/1/10001004  0/0/00000071/f  1/1/0  B fire (OKAY)
+  176  0/1/10001004  0/0/00000071/f  0/1/0
+AW->B latency = 2 cycles (B at t+2); matches prediction structure

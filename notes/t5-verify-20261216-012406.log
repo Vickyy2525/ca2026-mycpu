@@ -1,0 +1,1053 @@
+=== LOG notes/t5-verify-20261216-012406.log ===
+=== 1. make -C 5-soc test ===
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+cd /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu && sbt -batch -Dmycpu.build=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build   \
+    soc/test
+[info] welcome to sbt 1.13.1 (Homebrew Java 17.0.16)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/)
+[info] AxiCheckerSpec:
+[info] Axi4LiteChecker
+[info] - should fire when a VALID falls before its READY, on each channel
+[info] - should fire when a payload changes while its VALID waits, on each channel
+[info] - should fire on an R without an earlier AR transfer
+[info] - should fire on a B before both the AW and the W transfer of its write
+[info] - should fire when more transactions are outstanding than the interface allows
+[info] - should stay silent on an idle interface and during a long legal run
+[info] SocSpec:
+[info] The SoC with the Stall pipeline
+[info] - should run the short C programs from the boot ROM as the golden model does
+[info]   + jit (rv32im_zicsr): 802 records in 1984 cycles
+[info]   + quicksort (rv32im_zicsr): 25616 records in 53684 cycles
+[info]   + sb (rv32im_zicsr): 10047 records in 27203 cycles
+[info]   + strings (rv32im_zicsr): 8580 records in 25057 cycles
+[info]   + ecall (rv32im_zicsr): 4760 records in 11188 cycles
+[info]   + irqtrap (rv32im_zicsr): 31565 records in 68923 cycles
+[info]   + quicksort (rv32i_zicsr): 31247 records in 64098 cycles
+[info] - should run the random programs of VER-05: 20 programs from the boot ROM, as the golden model does
+[info]   + seeds 0 to 19
+[info] The SoC with the Forward pipeline
+[info] - should run the short C programs from the boot ROM as the golden model does
+[info]   + jit (rv32im_zicsr): 802 records in 1728 cycles
+[info]   + quicksort (rv32im_zicsr): 25616 records in 42871 cycles
+[info]   + sb (rv32im_zicsr): 10047 records in 23681 cycles
+[info]   + strings (rv32im_zicsr): 8580 records in 21200 cycles
+[info]   + ecall (rv32im_zicsr): 4760 records in 9498 cycles
+[info]   + irqtrap (rv32im_zicsr): 31565 records in 49478 cycles
+[info]   + quicksort (rv32i_zicsr): 31247 records in 52333 cycles
+[info] - should run the random programs of VER-05: 20 programs from the boot ROM, as the golden model does
+[info]   + seeds 0 to 19
+[info] The SoC with the EarlyBranch pipeline
+[info] - should run the short C programs from the boot ROM as the golden model does
+[info]   + jit (rv32im_zicsr): 802 records in 1541 cycles
+[info]   + quicksort (rv32im_zicsr): 25616 records in 40020 cycles
+[info]   + sb (rv32im_zicsr): 10047 records in 21940 cycles
+[info]   + strings (rv32im_zicsr): 8580 records in 19695 cycles
+[info]   + ecall (rv32im_zicsr): 4760 records in 8879 cycles
+[info]   + irqtrap (rv32im_zicsr): 31565 records in 45578 cycles
+[info]   + quicksort (rv32i_zicsr): 31247 records in 48059 cycles
+[info] - should run the random programs of VER-05: 20 programs from the boot ROM, as the golden model does
+[info]   + seeds 0 to 19
+[info] The SoC
+[info] - should run them with the RAM read combinationally and Fixed(0)
+[info]   + quicksort (rv32im_zicsr): 25616 records in 42871 cycles
+[info]   + sb (rv32im_zicsr): 10047 records in 23681 cycles
+[info]   + strings (rv32im_zicsr): 8580 records in 21200 cycles
+[info]   + ecall (rv32im_zicsr): 4760 records in 9498 cycles
+[info]   + irqtrap (rv32im_zicsr): 31565 records in 49478 cycles
+[info]   + 146728 cycles in all
+[info] The SoC
+[info] - should run them with the RAM read synchronously and Fixed(2)
+[info]   + quicksort (rv32im_zicsr): 25616 records in 89645 cycles
+[info]   + sb (rv32im_zicsr): 10047 records in 40619 cycles
+[info]   + strings (rv32im_zicsr): 8580 records in 35538 cycles
+[info]   + ecall (rv32im_zicsr): 4760 records in 17392 cycles
+[info]   + irqtrap (rv32im_zicsr): 31565 records in 111032 cycles
+[info]   + 294226 cycles in all
+[info] The SoC
+[info] - should run them with the RAM read combinationally and Random(3)
+[info]   + quicksort (rv32im_zicsr): 25616 records in 72389 cycles
+[info]   + sb (rv32im_zicsr): 10047 records in 35289 cycles
+[info]   + strings (rv32im_zicsr): 8580 records in 30951 cycles
+[info]   + ecall (rv32im_zicsr): 4760 records in 14896 cycles
+[info]   + irqtrap (rv32im_zicsr): 31565 records in 88161 cycles
+[info]   + 241686 cycles in all
+[info] - should fetch straight-line code at one word per cycle
+[info]   + 128 instructions retire in 128 cycles
+[info] - should have a protocol checker on every master interface and every slave port (T5-02)
+[info] - should answer an unmapped address with a load access fault
+[info] - should not, with the no-decerr mutant of the crossbar, which the comparison catches
+[info] BusProbeSpec:
+[info] The bus probes of T5
+[info] - should show the AW, W and B transfers of stores and the AR and R transfers of loads
+[info]   + RAM store: AW 34 W 34 B 35 record 35; load: AR 36 R 37 record 37; no device, store: AW 41 W 41 B 42 record 42; load: AR 75 R 76 record 76
+[info] - should show the same with wait states on the RAM, B and R as late as the wait states make them
+[info]   + RAM store: AW 52 W 52 B 55 record 55; load: AR 56 R 59 record 59; no device, store: AW 67 W 67 B 68 record 68; load: AR 116 R 117 record 117
+[info] Axi4LiteRomSpec:
+[info] Axi4LiteRom
+[info] - should return its contents, and 0 in the rest of its window, one cycle after the request
+[info] - should answer a write with SLVERR and keep its contents
+[info] - should deliver one word per cycle
+[info] - should fit a window of another size, and reject contents that do not fit
+[info] InterconnectSpec:
+[info] Axi4LiteXbar
+[info] - should let I and D proceed in parallel on different slaves
+[info] - should give a shared slave to D when both ask, and to I when D does not
+[info] - should give D a shared slave for writes too, and finish what the slave has seen of I first
+[info] - should decode reads and writes independently: a read of I and a write of D on one slave together
+[info] - should never make the masters wait for each other on a slave with a port per master
+[info] - should answer an address in no region with DECERR, without touching a slave
+[info] The no-decerr mutant
+[info] - should be caught: its unmapped accesses report no error
+[info] Axi4LiteXbar
+[info] - should route a write whose W comes before its AW, or whose slave takes W first
+[info] - should agree with a memory model on random traffic from both masters, with random slave timing
+[info] SocConfigMutantSpec:
+[info] SocConfig.withMutant
+[info] - should select a mutant of a SoC component and none of the core
+[info] - should select a mutant of the UART and none of the core
+[info] - should select a mutant of the core and none of the SoC
+[info] - should replace a mutant of the core by one of a component, and the other way round
+[info] - should clear both with None
+[info] BootSpec:
+[info] The boot ROM
+[info] - should be the assembled boot.S, built into the SoC
+[info] - should install its trap vector, set a0 and a1, and jump to the program at 0x8000_0000
+[info]   + 7 records in the boot ROM; mtvec = 0x0000101c
+[info] - should end the run with exit code 63 when the program traps before it installs its own mtvec
+[info] - should refuse a write (store access fault) and serve loads
+[info] Axi4LiteMasterSpec:
+[info] Axi4LiteMaster
+[info] - should turn reads into AR/R and writes into AW/W/B, with the strobes as WSTRB
+[info] - should complete a write for every order of AWREADY and WREADY
+[info] - should wait for a delayed ARREADY, R and B, and answer the core in the cycle the response comes
+[info] - should start a load only after the B response of the store before it
+[info] - should keep a second request waiting until the response, and take it in that very cycle
+[info] - should run sequential reads at one word per cycle with a slave that answers after one cycle
+[info] - should report SLVERR and DECERR as an error, from the channel of the transaction
+[info] - should drive no VALID during reset and forget the transaction that a reset interrupts
+[info] - should give the core no response while reset is asserted, even one that arrives in its first cycle
+[info] - should drop a response that no transaction waits for, as after a reset of the master alone
+[info] Axi4LiteMaster(holdsRequest = true)
+[info] - should serve a core that holds its request until the response
+[info] - should assert that the core does hold it
+[info] Axi4LiteMaster
+[info] - should agree with a memory model on random accesses and random slave timing
+[info] The drop-awvalid mutant
+[info] - should be caught by the checker, by the slave model, and by a write that never ends
+[info] RiscvTestsSpec:
+[info] The SoC with the Stall pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test
+[info]   + rv32ui: 40 of 40 passed
+[info]   + rv32um: 8 of 8 passed
+[info]   + t3mi: 9 of 9 passed
+[info]   + t5bus: 4 of 4 passed
+[info] The SoC with the Forward pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test
+[info]   + rv32ui: 40 of 40 passed
+[info]   + rv32um: 8 of 8 passed
+[info]   + t3mi: 9 of 9 passed
+[info]   + t5bus: 4 of 4 passed
+[info] The SoC with the EarlyBranch pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test
+[info]   + rv32ui: 40 of 40 passed
+[info]   + rv32um: 8 of 8 passed
+[info]   + t3mi: 9 of 9 passed
+[info]   + t5bus: 4 of 4 passed
+[info] SocBusSpec:
+[info] The SoC bus
+[info] - should fetch from the RAM at one word per cycle while the data master is busy elsewhere
+[info]   + syncRead = false: 64 sequential fetches through the crossbar in 65 cycles
+[info]   + syncRead = true: 64 sequential fetches through the crossbar in 65 cycles
+[info] - should fetch from the boot ROM at one word per cycle, and let the data master in when it asks
+[info] - should report an access fault for an unmapped address, a write to the ROM and a write to the RAM by I
+[info] - should agree with a model of its devices on random traffic (syncRead = false, Fixed(0), seeds 1 and 2)
+[info]   + seed 1: 919 cycles, 15 UART bytes, 11 PUTC bytes
+[info]   + seed 2: 904 cycles, 10 UART bytes, 22 PUTC bytes
+[info] - should agree with a model of its devices on random traffic (syncRead = true, Fixed(0), seeds 1 and 2)
+[info]   + seed 1: 896 cycles, 14 UART bytes, 16 PUTC bytes
+[info]   + seed 2: 906 cycles, 14 UART bytes, 17 PUTC bytes
+[info] - should agree with a model of its devices on random traffic (syncRead = false, Fixed(2), seeds 1 and 2)
+[info]   + seed 1: 1269 cycles, 15 UART bytes, 11 PUTC bytes
+[info]   + seed 2: 1275 cycles, 10 UART bytes, 22 PUTC bytes
+[info] - should agree with a model of its devices on random traffic (syncRead = true, Random(3), seeds 1 and 2)
+[info]   + seed 1: 1181 cycles, 14 UART bytes, 16 PUTC bytes
+[info]   + seed 2: 1146 cycles, 14 UART bytes, 17 PUTC bytes
+[info] PhoneSpec:
+[info] Phone
+[info] - should have the registers that phone.h gives to programs
+[info] - should have the register map that software/runtime/include/phone.h gives to programs
+[info] - should read and write the framebuffer by bytes, halfwords and words
+[info] - should fill rectangles as a model of them does, clipped to the display, at odd and even edges
+[info] - should queue fills, report busy, free slots, fill events and overflow, and draw them in order
+[info] - should never lose a CPU store while a fill runs
+[info] - should scan out the picture, the border around it and black outside the active area
+[info] - should count frames and raise the vblank event where the VGA's scan enters line 480
+[info] - should keep a new vblank event that arrives in the cycle in which software clears the old one
+[info] - should queue input events in order, with a status, a flush, an overflow and an interrupt
+[info] MemPortSlaveSpec:
+[info] MemPortSlave with SimCtrl
+[info] - should pulse PUTC and EXIT exactly once per write, whatever the AXI timing
+[info] - should read and write the device's registers, two cycles after the request
+[info] - should answer a write without strobes itself, pass on partial strobes, and put a write before a read
+[info] - should show the device nothing while reset is asserted, not even a request it had buffered
+[info] MemPortSlave with the UART
+[info] - should delay a TXDATA write while the FIFO is full and send every byte once
+[info] - should show the held write to the device in every cycle until it is taken, and nothing after
+[info] MemPortSlave with a slow device
+[info] - should wait for the device to take a request and to answer it
+[info] - should answer a write without strobes after the write before it, which the device has not answered yet
+[info] - should keep a read it has shown the device when a write arrives before the device takes it
+[info] Axi4LiteRamSpec:
+[info] Axi4LiteRam(syncRead = false)
+[info] - should return loaded words on both ports and write bytes by strobe, one cycle after the request
+[info] - should take AW and W in either order and write when the later one arrives
+[info] - should hold R and B, unchanged, until READY
+[info] - should refuse a write on the instruction port with SLVERR and change nothing
+[info] - should give a read in the cycle of a write to its word the old word
+[info] - should deliver one word per cycle to a master that keeps RREADY high
+[info] - should add its fixed wait states to every response
+[info] - should draw random wait states from its seed
+[info] - should serve a core at one word per cycle on each port, stores included, with no wait states
+[info]   + syncRead = false, 0 wait states: 32 fetches in 33 cycles
+[info]   + syncRead = false, 1 wait states: 32 fetches in 65 cycles
+[info]   + syncRead = false, 2 wait states: 32 fetches in 97 cycles
+[info] - should agree with a memory model on random accesses from both ports
+[info] Axi4LiteRam(syncRead = true)
+[info] - should return loaded words on both ports and write bytes by strobe, one cycle after the request
+[info] - should take AW and W in either order and write when the later one arrives
+[info] - should hold R and B, unchanged, until READY
+[info] - should refuse a write on the instruction port with SLVERR and change nothing
+[info] - should give a read in the cycle of a write to its word the new word
+[info] - should deliver one word per cycle to a master that keeps RREADY high
+[info] - should add its fixed wait states to every response
+[info] - should draw random wait states from its seed
+[info] - should serve a core at one word per cycle on each port, stores included, with no wait states
+[info]   + syncRead = true, 0 wait states: 32 fetches in 33 cycles
+[info]   + syncRead = true, 1 wait states: 32 fetches in 65 cycles
+[info]   + syncRead = true, 2 wait states: 32 fetches in 97 cycles
+[info] - should agree with a memory model on random accesses from both ports
+[info] SocLintSpec:
+[info] Axi4LiteMaster
+[info] - should pass verilator --lint-only -Wall without a waiver, for both kinds of core
+[info] Axi4LiteChecker
+[info] - should pass as in a system, and without a waiver when its bound uses every bit
+[info] Axi4LiteDecoder and Axi4LiteArbiter
+[info] - should pass without a waiver
+[info] Axi4LiteXbar
+[info] - should pass as in a system, with the D12 region table
+[info] The halves of a slave
+[info] - should pass without a waiver
+[info] Axi4LiteRam
+[info] - should pass as in a system, in both read modes and with either kind of wait states
+[info] Axi4LiteRom
+[info] - should pass as in a system
+[info] MemPortSlave
+[info] - should pass as in a system
+[info] The whole bus
+[info] - should pass as a system without any warning: masters, checkers, crossbar and every slave
+[info] The lint
+[info] - should be able to fail: a module with an unused input is reported, also as in a system
+[info] Run completed in 43 minutes, 55 seconds.
+[info] Total number of tests run: 116
+[info] Suites: completed 14, aborted 0
+[info] Tests: succeeded 116, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 2637 s (0:43:57.0), completed 2026年12月16日 上午2:08:10
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+=== 2. make -C 5-soc test-riscv-tests ===
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+cd /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu && MUTANT= sbt -batch -Dmycpu.build=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build "soc/testOnly mycpu.soc.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Homebrew Java 17.0.16)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The SoC with the Stall pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test
+[info]   + rv32ui: 40 of 40 passed
+[info]   + rv32um: 8 of 8 passed
+[info]   + t3mi: 9 of 9 passed
+[info]   + t5bus: 4 of 4 passed
+[info] The SoC with the Forward pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test
+[info]   + rv32ui: 40 of 40 passed
+[info]   + rv32um: 8 of 8 passed
+[info]   + t3mi: 9 of 9 passed
+[info]   + t5bus: 4 of 4 passed
+[info] The SoC with the EarlyBranch pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test
+[info]   + rv32ui: 40 of 40 passed
+[info]   + rv32um: 8 of 8 passed
+[info]   + t3mi: 9 of 9 passed
+[info]   + t5bus: 4 of 4 passed
+[info] Run completed in 1 minute, 15 seconds.
+[info] Total number of tests run: 3
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 77 s (0:01:17.0), completed 2026年12月16日 上午2:09:32
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+=== 3. make -C 5-soc test-programs ===
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+  TOPGEN   soc/runMain mycpu.soc.Emit /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 syncRead=1 ramWait=0 bootRom=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/sw/boot/boot.bin
+  VERILATE /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+PASS add (exit 0,        1 lines, cycles=1466 instret=580)
+PASS lw (exit 0,        1 lines, cycles=904 instret=365)
+PASS beq (exit 0,        1 lines, cycles=527 instret=221)
+PASS fibonacci (exit 0,        6 lines, cycles=3987500 instret=2552650)
+PASS quicksort (exit 0,        2 lines, cycles=42871 instret=25616)
+PASS sb (exit 0,       11 lines, cycles=23681 instret=10047)
+PASS strings (exit 0,        9 lines, cycles=21200 instret=8580)
+PASS muldiv (exit 0,       31 lines, cycles=252247 instret=92364)
+PASS jit (exit 42,        1 lines, cycles=1728 instret=802)
+PASS qrcode (exit 0,      132 lines, cycles=5920339 instret=3217141)
+PASS dhrystone (exit 0,       17 lines, cycles=546127 instret=273310)
+PASS duremark (exit 0,        7 lines, cycles=1781611 instret=941354)
+PASS ecall (exit 0,        8 lines, cycles=9498 instret=4752)
+PASS irqtrap (exit 0,        4 lines, cycles=49478 instret=31557)
+FAIL q1-irqdiv: console output differs from programs/q1-irqdiv/expected.txt
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.Zg3z6851WX/want	2026-12-16 02:10:06
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.Zg3z6851WX/got	2026-12-16 02:10:06
+@@ -2,6 +2,6 @@
+ ticks: 6
+ wfi: 2 more ticks, woken at least twice
+ mie: 00000000, mip.MTIP: 1, bad causes: 0
+-hpm: mcycle 144548 minstret 37488
+-hpm: e1 103102 e2 3896 e3 8 e4 0 e5 0 e6 0 e7 0 e8 3958
+-hpm: cycles-instret 107060 partition 107060
++hpm: mcycle 158442 minstret 37488
++hpm: e1 103107 e2 3896 e3 8 e4 325 e5 7840 e6 3912 e7 1797 e8 3973
++hpm: cycles-instret 120954 partition 120954
+PASS hazards (exit 0,        1 lines, cycles=908 instret=511)
+PASS perf (exit 0,        4 lines, cycles=30577 instret=13007)
+FAIL q3-hpm: console output differs from programs/q3-hpm/expected.txt
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.Zg3z6851WX/want	2026-12-16 02:10:06
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.Zg3z6851WX/got	2026-12-16 02:10:06
+@@ -1,9 +1,9 @@
+ A: work 00000181
+-A: mcycle 1372 minstret 284
+-A: e1 1088 e2 47 e3 0 e4 0 e5 0 e6 0 e7 0 e8 0
+-A: cycles-instret 1088 partition 1088 OK
++A: mcycle 1518 minstret 284
++A: e1 1088 e2 47 e3 0 e4 0 e5 94 e6 47 e7 1 e8 4
++A: cycles-instret 1234 partition 1234 OK
+ B: work 00000181
+-B: mcycle 1378 minstret 290
+-B: e1 1088 e2 47 e3 0 e4 0 e5 0 e6 0 e7 0 e8 0
+-B: cycles-instret 1088 partition 1088 OK
+-delta B-A: mcycle 6 minstret 6 e1 0 e2 0
++B: mcycle 1530 minstret 290
++B: e1 1088 e2 47 e3 0 e4 1 e5 94 e6 47 e7 6 e8 4
++B: cycles-instret 1240 partition 1240 OK
++delta B-A: mcycle 12 minstret 6 e1 0 e2 0
+FAIL q2-lnnu: missing programs/q2-lnnu/expected.txt
+FAIL q3-mcycle: missing programs/q3-mcycle/expected.txt
+FAIL quiz-arith: console output differs from programs/quiz-arith/expected.txt
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.Zg3z6851WX/want	2026-12-16 02:10:10
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.Zg3z6851WX/got	2026-12-16 02:10:10
+@@ -1,7 +1,7 @@
+-quiz: mulu ok
+-quiz: qmul15 ok
+-quiz: udivmod ok
+-quiz: isqrt ok
+-quiz: smin ok
+-quiz: clz5 ok
+-quiz: quiz-arith complete
++quiz: mulu FAILED 4677 of 9698 checks, first: mulu(700, 91) = 0, not 63700
++quiz: qmul15 FAILED 4958 of 10096 checks, first: qmul15(24576, 8192) = 0, not 6144
++quiz: udivmod FAILED 4134 of 8352 checks, first: udivmod(50000, 7) = 0 r 0, not 7142 r 6
++quiz: isqrt FAILED 1629 of 3370 checks, first: isqrt(1) = 0 r 0
++quiz: smin FAILED 3402 of 6882 checks, first: smin(0, -1) = 0
++quiz: clz5 FAILED 1572 of 3258 checks, first: clz5(0xa40) = 0, not 20
++quiz: quiz-arith FAILED
+FAIL quiz-sine: console output differs from programs/quiz-sine/expected.txt
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.Zg3z6851WX/want	2026-12-16 02:10:17
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.Zg3z6851WX/got	2026-12-16 02:10:17
+@@ -1,5 +1,5 @@
+-quiz: f32_to_bf16 ok
+-quiz: fold ok
+-quiz: mulq15 ok
+-quiz: sinq ok
+-quiz: quiz-sine complete
++quiz: f32_to_bf16 FAILED 12582 of 25182 checks, first: f32_to_bf16(0x3eaaaaab) = 0x0, not 0x3eab
++quiz: fold FAILED 14395 of 29030 checks, first: fold(512) = (0, 0), not (512, 0)
++quiz: mulq15 FAILED 4601 of 11666 checks, first: mulq15(19200, 19200) = 0, not 11250
++quiz: sinq FAILED 1030 of 3088 checks, first: sinq(256) = 0, not 12530
++quiz: quiz-sine FAILED
+FAIL quiz-nn: console output differs from programs/quiz-nn/expected.txt
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.Zg3z6851WX/want	2026-12-16 02:10:22
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.Zg3z6851WX/got	2026-12-16 02:10:22
+@@ -1,7 +1,7 @@
+-quiz: rank ok
+-quiz: slot ok
+-quiz: state_copy ok
+-quiz: mul16 ok
+-quiz: net ok
+-quiz: dfs ok
+-quiz: quiz-nn complete
++quiz: rank FAILED 6724 of 13456 checks, first: rank(1234, 417) = 0, not 1477515
++quiz: slot FAILED 2111 of 4222 checks, first: slot(0) = 0x0, not 0x80006b08
++quiz: state_copy FAILED 112 of 256 checks, first: state_copy(0, 2): byte 0 of the array is 0xc01f3ab0, not 0x8632a542
++quiz: mul16 FAILED 5182 of 10598 checks, first: mul16(1, 1) = 0, not 1
++quiz: net FAILED 373 of 749 checks, first: net(0) = 0, not 15
++quiz: dfs FAILED 317 of 624 checks, first: dfs(0, 0xffffffff) = 0x0, not 0xffffffff
++quiz: quiz-nn FAILED
+FAIL quiz-enc: console output differs from programs/quiz-enc/expected.txt
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.Zg3z6851WX/want	2026-12-16 02:10:27
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.Zg3z6851WX/got	2026-12-16 02:10:27
+@@ -1,11 +1,11 @@
+-quiz: mk_i ok
+-quiz: mk_s ok
+-quiz: mk_b ok
+-quiz: mk_j ok
+-quiz: mk_u ok
+-quiz: run_i ok
+-quiz: run_s ok
+-quiz: run_b ok
+-quiz: run_j ok
+-quiz: run_u ok
+-quiz: quiz-enc complete
++quiz: mk_i FAILED 4974 of 9948 checks, first: mk_i(op=0x13, f3=0, rd=1, rs1=3, imm=-2048) = 0x00000000, not 0x80018093
++quiz: mk_s FAILED 4217 of 8434 checks, first: mk_s(f3=0, rs1=2, rs2=7, imm=-2048) = 0x00000000, not 0x80710023
++quiz: mk_b FAILED 4221 of 8442 checks, first: mk_b(f3=0, rs1=2, rs2=7, off=-4096) = 0x00000000, not 0x80710063
++quiz: mk_j FAILED 1537 of 3074 checks, first: mk_j(rd=6, off=2) = 0x00000000, not 0x0020036f
++quiz: mk_u FAILED 1272 of 2544 checks, first: mk_u(op=0x37, rd=1, imm20=0x1) = 0x00000000, not 0x000010b7
++quiz: run_i FAILED 1616 of 1616 checks, first: op-imm f3=0 imm=0: the word 0x00000000 of mk_i is not 0x00050513, so it was not run
+FAIL: ran 22 of 24 runnable programs
+make: *** [../sim/task.mk:261: test-programs] Error 1
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+=== 4. make -C 5-soc check-rv32emu ===
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+PASS add (exit 0, a0 0,        1 lines, cycles=1466 instret=580)
+PASS lw (exit 0, a0 0,        1 lines, cycles=904 instret=365)
+PASS beq (exit 0, a0 0,        1 lines, cycles=527 instret=221)
+PASS fibonacci (exit 0, a0 0,        6 lines, cycles=3987500 instret=2552650)
+PASS quicksort (exit 0, a0 0,        2 lines, cycles=42871 instret=25616)
+PASS sb (exit 0, a0 0,       11 lines, cycles=23681 instret=10047)
+PASS strings (exit 0, a0 0,        9 lines, cycles=21200 instret=8580)
+PASS muldiv (exit 0, a0 0,       31 lines, cycles=252247 instret=92364)
+PASS jit (exit 42, a0 42,        1 lines, cycles=1728 instret=802)
+PASS qrcode (exit 0, a0 0,      132 lines, cycles=5920339 instret=3217141)
+PASS dhrystone (exit 0, a0 0,       17 lines, cycles=546127 instret=273310)
+PASS duremark (exit 0, a0 0,        7 lines, cycles=1781611 instret=941354)
+PASS hazards (exit 0, a0 0,        1 lines, cycles=908 instret=511)
+PASS quiz-arith (exit 6, a0 6,        7 lines, cycles=4904215 instret=2517648)
+PASS quiz-sine (exit 4, a0 4,        5 lines, cycles=7756432 instret=4116131)
+PASS quiz-nn (exit 6, a0 6,        7 lines, cycles=5079780 instret=2741416)
+PASS quiz-enc (exit 10, a0 10,       11 lines, cycles=5872321 instret=3218458)
+check-model (rv32emu): PASS (17 programs, T5, rv32im_zicsr)
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+=== 5. make -C 5-soc cosim-programs ===
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+  RUN      fibonacci (+retire-log)
+  RUN      quicksort (+retire-log)
+  RUN      sb (+retire-log)
+  RUN      strings (+retire-log)
+  RUN      muldiv (+retire-log)
+  RUN      jit (+retire-log)
+  RUN      qrcode (+retire-log)
+  RUN      dhrystone (+retire-log)
+  RUN      duremark (+retire-log)
+  RUN      ecall (+retire-log)
+  RUN      perf (+retire-log)
+  RUN      irqtrap (+retire-log)
+  RUN      vgatest (+retire-log)
+  RUN      quiz-arith (+retire-log)
+  RUN      quiz-sine (+retire-log)
+  RUN      quiz-nn (+retire-log)
+  RUN      quiz-enc (+retire-log)
+[info] PASS fibonacci: 2552650 records in 3987500 cycles (1434850 without a record) agree with the golden model, exit 0
+[info] PASS quicksort: 25616 records in 42871 cycles (17255 without a record) agree with the golden model, exit 0
+[info] PASS sb: 10047 records in 23681 cycles (13634 without a record) agree with the golden model, exit 0
+[info] PASS strings: 8580 records in 21200 cycles (12620 without a record) agree with the golden model, exit 0
+[info] PASS muldiv: 92364 records in 252247 cycles (159883 without a record) agree with the golden model, exit 0
+[info] PASS jit: 802 records in 1728 cycles (926 without a record) agree with the golden model, exit 42
+[info] PASS qrcode: 3217141 records in 5920339 cycles (2703198 without a record) agree with the golden model, exit 0
+[info] PASS dhrystone: 273310 records in 546127 cycles (272817 without a record) agree with the golden model, exit 0
+[info] PASS duremark: 941354 records in 1781611 cycles (840257 without a record) agree with the golden model, exit 0
+[info] PASS ecall: 4760 records in 9498 cycles (4738 without a record) agree with the golden model, exit 0
+[info] PASS perf: 13007 records in 30577 cycles (17570 without a record) agree with the golden model, exit 0
+[info] PASS irqtrap: 31565 records in 49478 cycles (17913 without a record) agree with the golden model, exit 0
+[info] PASS vgatest: 679701 records in 1609895 cycles (930194 without a record) agree with the golden model, exit 0
+[info] PASS quiz-arith: 2517648 records in 4904215 cycles (2386567 without a record) agree with the golden model, exit 6
+[info] PASS quiz-sine: 4116131 records in 7756432 cycles (3640301 without a record) agree with the golden model, exit 4
+[info] PASS quiz-nn: 2741416 records in 5079780 cycles (2338364 without a record) agree with the golden model, exit 6
+[info] PASS quiz-enc: 3218458 records in 5872321 cycles (2653863 without a record) agree with the golden model, exit 10
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+=== 6. make -C 5-soc check-obs ===
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+  OBS      add on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/Vsim (cycles 0 +20000)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/add/bundle: 1466 cycles from 0 in 2 chunks (1522278 bytes), 580 retire records equal to the log, run exit=0 after 1466 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/add/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at bd1b8a333c20+, nonce d8a3a8e713d9
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/add/bundle: schema 1.2, 1466 cycles from 0, 580 retire records equal to the log line for line, cycles=1466 as its end line
+PASS obs add
+  OBS      lw on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/Vsim (cycles 0 +20000)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/lw/bundle: 904 cycles from 0 in 1 chunks (938994 bytes), 365 retire records equal to the log, run exit=0 after 904 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/lw/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at bd1b8a333c20+, nonce d8a3a8e713d9
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/lw/bundle: schema 1.2, 904 cycles from 0, 365 retire records equal to the log line for line, cycles=904 as its end line
+PASS obs lw
+  OBS      beq on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/Vsim (cycles 0 +20000)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/beq/bundle: 527 cycles from 0 in 1 chunks (547142 bytes), 221 retire records equal to the log, run exit=0 after 527 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/beq/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at bd1b8a333c20+, nonce d8a3a8e713d9
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/beq/bundle: schema 1.2, 527 cycles from 0, 221 retire records equal to the log line for line, cycles=527 as its end line
+PASS obs beq
+  OBS      muldiv on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/Vsim (cycles 0 +20000)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/muldiv/bundle: 20000 cycles from 0 in 20 chunks (20902111 bytes), 8270 retire records equal to the log, run exit=0 after 252247 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/muldiv/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at bd1b8a333c20+, nonce d8a3a8e713d9
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/muldiv/bundle: schema 1.2, 20000 cycles from 0, 8270 retire records equal to the log line for line, cycles=252247 as its end line
+PASS obs muldiv
+  OBS      uart on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/Vsim (cycles 0 +20000)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/uart/bundle: 2774 cycles from 0 in 3 chunks (2903807 bytes), 1244 retire records equal to the log, run exit=0 after 2774 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/uart/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at bd1b8a333c20+, nonce d8a3a8e713d9
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/uart/bundle: schema 1.2, 2774 cycles from 0, 1244 retire records equal to the log line for line, cycles=2774 as its end line
+PASS obs uart
+  OBS      dhrystone on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/Vsim (cycles 0 +10000)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/dhrystone/bundle: 10000 cycles from 0 in 10 chunks (10393104 bytes), 5002 retire records equal to the log, run exit=0 after 546127 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/dhrystone/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at bd1b8a333c20+, nonce d8a3a8e713d9
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward/obs/dhrystone/bundle: schema 1.2, 10000 cycles from 0, 5002 retire records equal to the log line for line, cycles=546127 as its end line
+PASS obs dhrystone
+PASS obs-tests bundle A validates
+PASS obs-tests A packs again
+PASS obs-tests retire log of run B
+PASS obs-tests UART log of run B
+PASS obs-tests ELF of run B
+PASS obs-tests tests of run B
+PASS obs-tests tests of another run of A's program
+PASS obs-tests bundle A with the log of run B
+PASS obs-tests trace cut in its trailer
+PASS obs-tests trace cut in its records
+PASS obs-tests trace with a record too many
+PASS obs-tests doctored record, manifest unchanged
+PASS obs-tests doctored record, manifest rehashed
+PASS obs-tests doctored record, without the log
+PASS obs-tests dropped record
+PASS obs-tests log with another end
+PASS obs-tests log with a wrong mark
+PASS obs-tests missing data file
+PASS obs-tests 4-bit field of 16
+PASS obs-tests group the manifest does not list
+PASS obs-tests newer schema minor
+PASS obs-tests other schema major
+PASS obs-tests --stores packs
+PASS obs-tests --stores holds the run's 3 stores to the UART
+PASS obs-tests --stores validates
+PASS obs-tests --stores of an empty range
+PASS obs-tests --stores that is no range
+PASS obs-tests doctored store, manifest rehashed
+PASS obs-tests dropped store, manifest rehashed
+PASS obs-tests a store out of order, without the log
+PASS obs-tests a store outside the range, without the log
+PASS obs-tests a byte store of a word, without the log
+PASS obs-tests schema keyword not implemented
+PASS obs-tests schema: integer 1.0 is valid
+PASS obs-tests schema: integer 1.5 is invalid
+PASS obs-tests schema: integer true is invalid
+PASS obs-tests schema: const [1] for [true] is invalid
+PASS obs-tests schema: const {a: 0} for {a: false} is invalid
+PASS obs-tests schema: enum [1] for 1.0 is valid
+PASS obs-tests schema: required on a non-object is valid
+PASS obs-tests schema: maximum on a string is valid
+PASS obs-tests bundle A still validates
+obs-tests: all cases behaved as expected
+PASS obs dhrystone: 10000 cycles in 10396632 bytes (budget 12000000)
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+=== 7. make -C 5-soc check-uart ===
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+PASS uart (console on the UART): 62 bytes echoed in order, cycles=16897 instret=8520
+PASS uart (console on PUTC): 62 bytes echoed in order, cycles=12397 instret=6377
+check-model (uart): PASS
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+=== 8a. make -C 5-soc check-vga ===
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+  TOPGEN   soc/runMain mycpu.soc.Emit /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward-vgashift/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 syncRead=1 ramWait=0 bootRom=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/sw/boot/boot.bin vgaShift=1
+  VERILATE /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-forward-vgashift/Vsim
+  RUN     vgatest.elf: 1 frame(s), cycles=1609895 instret=679701
+  RUN     nyancat.elf: 1 frame(s), cycles=1609362 instret=513512
+  PASS    vgatest-1: equals the golden frame
+  PASS    nyancat-1: equals the golden frame
+  MUTANT  VGA_SHIFT=1: the picture one pixel late
+  RUN     vgatest.elf: 1 frame(s), cycles=1609895 instret=679701
+  RUN     nyancat.elf: 1 frame(s), cycles=1609362 instret=513512
+  PASS    vgatest-1: differs from the golden frame, as it must
+  PASS    nyancat-1: differs from the golden frame, as it must
+  OK      check-vga
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+=== 8b. make -C 5-soc check-qr ===
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+  FAIL    qrcode-vga.elf: exit code 2, expected 0
+          style=classic ecc=M version=5 does not fit at scale 3
+          cycles=2146889 instret=1149747
+          sim: +vga-dump: the run ended before it showed 6 of the frames asked for; the last whole frame was frame 0
+make: *** [../sim/vga.mk:151: check-qr] Error 1
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+=== 8c. make -C 5-soc check-qr QR_MUTANT=1 (must fail) ===
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+  FAIL    qrcode-vga.elf: exit code 2, expected 0
+          style=classic ecc=M version=5 does not fit at scale 3
+          cycles=2370200 instret=1278264
+          sim: +vga-dump: the run ended before it showed 6 of the frames asked for; the last whole frame was frame 0
+make: *** [../sim/vga.mk:151: check-qr] Error 1
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+OK: QR_MUTANT=1 failed as expected (exit 2)
+=== 8d. MUTANT negative test-riscv-tests (each must fail) ===
+--- MUTANT=no-decerr ---
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+cd /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu && MUTANT=no-decerr sbt -batch -Dmycpu.build=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build "soc/testOnly mycpu.soc.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Homebrew Java 17.0.16)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The SoC with the Forward pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant no-decerr: must fail) *** FAILED ***
+[info]   List("t3mi-misaligned: instruction 57 (cycle 136):
+[info]     core:  8000005c  0025a603  lw a2, 2(a1)             a2 <- 0x00000000, mem[0x30000004] -> 0x0 (4 bytes)
+[info]     model: 8000005c  0025a603  lw a2, 2(a1)             trap: mcause 0x00000005 mtval 0x30000004, pc <- 0x800000c0
+[info]     fields that differ:
+[info]       nextPc: core 0x80000060, model 0x800000c0
+[info]       rd: core 12, model 0
+[info]       mem.valid: core true, model false
+[info]       trap.valid: core false, model true
+[info]     the model had mstatus 0x1880, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       800000e0  30200073  mret                     pc <- 0x80000050
+[info]       80000050  00400293  addi t0, zero, 4         t0 <- 0x00000004
+[info]       80000054  00500513  addi a0, zero, 5         a0 <- 0x00000005
+[info]       80000058  02549663  bne s1, t0, 0x80000084", "t5bus-decerr: instruction 16 (cycle 35):
+[info]     core:  80000024  0005a303  lw t1, 0(a1)             t1 <- 0x00000000, mem[0x30000000] -> 0x0 (4 bytes)
+[info]     model: 80000024  0005a303  lw t1, 0(a1)             trap: mcause 0x00000005 mtval 0x30000000, pc <- 0x80000100
+[info]     fields that differ:
+[info]       nextPc: core 0x80000028, model 0x80000100
+[info]       rd: core 6, model 0
+[info]       mem.valid: core true, model false
+[info]       trap.valid: core false, model true
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000014  00000e93  addi t4, zero, 0         t4 <- 0x00000000
+[info]       80000018  00000e97  auipc t4, 0x0            t4 <- 0x80000018
+[info]       8000001c  010e8e93  addi t4, t4, 16          t4 <- 0x80000028
+[info]       80000020  300005b7  lui a1, 0x30000          a1 <- 0x30000000") was not empty
+[info]   t3mi-misaligned: instruction 57 (cycle 136):
+[info]     core:  8000005c  0025a603  lw a2, 2(a1)             a2 <- 0x00000000, mem[0x30000004] -> 0x0 (4 bytes)
+[info]     model: 8000005c  0025a603  lw a2, 2(a1)             trap: mcause 0x00000005 mtval 0x30000004, pc <- 0x800000c0
+[info]     fields that differ:
+[info]       nextPc: core 0x80000060, model 0x800000c0
+[info]       rd: core 12, model 0
+[info]       mem.valid: core true, model false
+[info]       trap.valid: core false, model true
+[info]     the model had mstatus 0x1880, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       800000e0  30200073  mret                     pc <- 0x80000050
+[info]       80000050  00400293  addi t0, zero, 4         t0 <- 0x00000004
+[info]       80000054  00500513  addi a0, zero, 5         a0 <- 0x00000005
+[info]       80000058  02549663  bne s1, t0, 0x80000084
+[info]   t5bus-decerr: instruction 16 (cycle 35):
+[info]     core:  80000024  0005a303  lw t1, 0(a1)             t1 <- 0x00000000, mem[0x30000000] -> 0x0 (4 bytes)
+[info]     model: 80000024  0005a303  lw t1, 0(a1)             trap: mcause 0x00000005 mtval 0x30000000, pc <- 0x80000100
+[info]     fields that differ:
+[info]       nextPc: core 0x80000028, model 0x80000100
+[info]       rd: core 6, model 0
+[info]       mem.valid: core true, model false
+[info]       trap.valid: core false, model true
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000014  00000e93  addi t4, zero, 0         t4 <- 0x00000000
+[info]       80000018  00000e97  auipc t4, 0x0            t4 <- 0x80000018
+[info]       8000001c  010e8e93  addi t4, t4, 16          t4 <- 0x80000028
+[info]       80000020  300005b7  lui a1, 0x30000          a1 <- 0x30000000 (RiscvTestsSpec.scala:42)
+[info]   + rv32ui: 40 of 40 passed
+[info]   + rv32um: 8 of 8 passed
+[info]   + t3mi: 8 of 9 passed
+[info]   + t5bus: 3 of 4 passed
+[info] Run completed in 44 seconds, 83 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.soc.RiscvTestsSpec
+[error] (soc / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 48 s, completed 2026年12月16日 上午2:15:10
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+OK: MUTANT=no-decerr failed as expected
+--- MUTANT=ram-wstrb-reversed ---
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+cd /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu && MUTANT=ram-wstrb-reversed sbt -batch -Dmycpu.build=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build "soc/testOnly mycpu.soc.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Homebrew Java 17.0.16)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The SoC with the Forward pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant ram-wstrb-reversed: must fail) *** FAILED ***
+[info]   List("rv32ui-ld_st: instruction 16 (cycle 39):
+[info]     core:  80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffef, mem[0x80000ec0] -> 0xef (1 bytes)
+[info]     model: 80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffdd, mem[0x80000ec0] -> 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffffef, model 0xffffffdd
+[info]       mem.data: core 0x000000ef, model 0x000000dd
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  00001117  auipc sp, 0x1            sp <- 0x80001030
+[info]       80000034  e9010113  addi sp, sp, -368        sp <- 0x80000ec0
+[info]       80000038  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]       8000003c  00110023  sb ra, 0(sp)             mem[0x80000ec0] <- 0xdd (1 bytes)", "rv32ui-sb: instruction 18 (cycle 41):
+[info]     core:  80000048  00010703  lb a4, 0(sp)             a4 <- 0xffffffef, mem[0x800004d0] -> 0xef (1 bytes)
+[info]     model: 80000048  00010703  lb a4, 0(sp)             a4 <- 0xffffffaa, mem[0x800004d0] -> 0xaa (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffffef, model 0xffffffaa
+[info]       mem.data: core 0x000000ef, model 0x000000aa
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  faa00093  addi ra, zero, -86       ra <- 0xffffffaa
+[info]       8000003c  00000797  auipc a5, 0x0            a5 <- 0x8000003c
+[info]       80000040  01478793  addi a5, a5, 20          a5 <- 0x80000050
+[info]       80000044  00110023  sb ra, 0(sp)             mem[0x800004d0] <- 0xaa (1 bytes)", "rv32ui-sh: instruction 18 (cycle 41):
+[info]     core:  80000048  00011703  lh a4, 0(sp)             a4 <- 0xffffbeef, mem[0x80000550] -> 0xbeef (2 bytes)
+[info]     model: 80000048  00011703  lh a4, 0(sp)             a4 <- 0x000000aa, mem[0x80000550] -> 0xaa (2 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffbeef, model 0x000000aa
+[info]       mem.data: core 0x0000beef, model 0x000000aa
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  0aa00093  addi ra, zero, 170       ra <- 0x000000aa
+[info]       8000003c  00000797  auipc a5, 0x0            a5 <- 0x8000003c
+[info]       80000040  01478793  addi a5, a5, 20          a5 <- 0x80000050
+[info]       80000044  00111023  sh ra, 0(sp)             mem[0x80000550] <- 0xaa (2 bytes)", "rv32ui-st_ld: instruction 16 (cycle 39):
+[info]     core:  80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffef, mem[0x80000740] -> 0xef (1 bytes)
+[info]     model: 80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffdd, mem[0x80000740] -> 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffffef, model 0xffffffdd
+[info]       mem.data: core 0x000000ef, model 0x000000dd
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  00000117  auipc sp, 0x0            sp <- 0x80000030
+[info]       80000034  71010113  addi sp, sp, 1808        sp <- 0x80000740
+[info]       80000038  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]       8000003c  00110023  sb ra, 0(sp)             mem[0x80000740] <- 0xdd (1 bytes)") was not empty
+[info]   rv32ui-ld_st: instruction 16 (cycle 39):
+[info]     core:  80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffef, mem[0x80000ec0] -> 0xef (1 bytes)
+[info]     model: 80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffdd, mem[0x80000ec0] -> 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffffef, model 0xffffffdd
+[info]       mem.data: core 0x000000ef, model 0x000000dd
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  00001117  auipc sp, 0x1            sp <- 0x80001030
+[info]       80000034  e9010113  addi sp, sp, -368        sp <- 0x80000ec0
+[info]       80000038  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]       8000003c  00110023  sb ra, 0(sp)             mem[0x80000ec0] <- 0xdd (1 bytes)
+[info]   rv32ui-sb: instruction 18 (cycle 41):
+[info]     core:  80000048  00010703  lb a4, 0(sp)             a4 <- 0xffffffef, mem[0x800004d0] -> 0xef (1 bytes)
+[info]     model: 80000048  00010703  lb a4, 0(sp)             a4 <- 0xffffffaa, mem[0x800004d0] -> 0xaa (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffffef, model 0xffffffaa
+[info]       mem.data: core 0x000000ef, model 0x000000aa
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  faa00093  addi ra, zero, -86       ra <- 0xffffffaa
+[info]       8000003c  00000797  auipc a5, 0x0            a5 <- 0x8000003c
+[info]       80000040  01478793  addi a5, a5, 20          a5 <- 0x80000050
+[info]       80000044  00110023  sb ra, 0(sp)             mem[0x800004d0] <- 0xaa (1 bytes)
+[info]   rv32ui-sh: instruction 18 (cycle 41):
+[info]     core:  80000048  00011703  lh a4, 0(sp)             a4 <- 0xffffbeef, mem[0x80000550] -> 0xbeef (2 bytes)
+[info]     model: 80000048  00011703  lh a4, 0(sp)             a4 <- 0x000000aa, mem[0x80000550] -> 0xaa (2 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffbeef, model 0x000000aa
+[info]       mem.data: core 0x0000beef, model 0x000000aa
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  0aa00093  addi ra, zero, 170       ra <- 0x000000aa
+[info]       8000003c  00000797  auipc a5, 0x0            a5 <- 0x8000003c
+[info]       80000040  01478793  addi a5, a5, 20          a5 <- 0x80000050
+[info]       80000044  00111023  sh ra, 0(sp)             mem[0x80000550] <- 0xaa (2 bytes)
+[info]   rv32ui-st_ld: instruction 16 (cycle 39):
+[info]     core:  80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffef, mem[0x80000740] -> 0xef (1 bytes)
+[info]     model: 80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffdd, mem[0x80000740] -> 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffffef, model 0xffffffdd
+[info]       mem.data: core 0x000000ef, model 0x000000dd
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  00000117  auipc sp, 0x0            sp <- 0x80000030
+[info]       80000034  71010113  addi sp, sp, 1808        sp <- 0x80000740
+[info]       80000038  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]       8000003c  00110023  sb ra, 0(sp)             mem[0x80000740] <- 0xdd (1 bytes) (RiscvTestsSpec.scala:42)
+[info]   + rv32ui: 36 of 40 passed
+[info]   + rv32um: 8 of 8 passed
+[info]   + t3mi: 9 of 9 passed
+[info]   + t5bus: 4 of 4 passed
+[info] Run completed in 45 seconds, 610 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.soc.RiscvTestsSpec
+[error] (soc / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 50 s, completed 2026年12月16日 上午2:16:10
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+OK: MUTANT=ram-wstrb-reversed failed as expected
+--- MUTANT=vga-no-id ---
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+cd /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu && MUTANT=vga-no-id sbt -batch -Dmycpu.build=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build "soc/testOnly mycpu.soc.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Homebrew Java 17.0.16)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The SoC with the Forward pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant vga-no-id: must fail) *** FAILED ***
+[info]   List("t5bus-devices: instruction 14 (cycle 31):
+[info]     core:  8000001c  0002a303  lw t1, 0(t0)             t1 <- 0x00000000, mem[0x20000000] -> 0x0 (4 bytes)
+[info]     model: 8000001c  0002a303  lw t1, 0(t0)             t1 <- 0x56474101, mem[0x20000000] -> 0x56474101 (4 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x56474101
+[info]       mem.data: core 0x00000000, model 0x56474101
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  29700393  addi t2, zero, 663       t2 <- 0x00000297
+[info]       80000010  02731c63  bne t1, t2, 0x80000048
+[info]       80000014  00500513  addi a0, zero, 5         a0 <- 0x00000005
+[info]       80000018  200002b7  lui t0, 0x20000          t0 <- 0x20000000") was not empty
+[info]   t5bus-devices: instruction 14 (cycle 31):
+[info]     core:  8000001c  0002a303  lw t1, 0(t0)             t1 <- 0x00000000, mem[0x20000000] -> 0x0 (4 bytes)
+[info]     model: 8000001c  0002a303  lw t1, 0(t0)             t1 <- 0x56474101, mem[0x20000000] -> 0x56474101 (4 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x56474101
+[info]       mem.data: core 0x00000000, model 0x56474101
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  29700393  addi t2, zero, 663       t2 <- 0x00000297
+[info]       80000010  02731c63  bne t1, t2, 0x80000048
+[info]       80000014  00500513  addi a0, zero, 5         a0 <- 0x00000005
+[info]       80000018  200002b7  lui t0, 0x20000          t0 <- 0x20000000 (RiscvTestsSpec.scala:42)
+[info]   + rv32ui: 40 of 40 passed
+[info]   + rv32um: 8 of 8 passed
+[info]   + t3mi: 9 of 9 passed
+[info]   + t5bus: 3 of 4 passed
+[info] Run completed in 44 seconds, 62 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.soc.RiscvTestsSpec
+[error] (soc / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 48 s, completed 2026年12月16日 上午2:17:08
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+OK: MUTANT=vga-no-id failed as expected
+--- MUTANT=uart-no-hold ---
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+cd /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu && MUTANT=uart-no-hold sbt -batch -Dmycpu.build=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build "soc/testOnly mycpu.soc.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Homebrew Java 17.0.16)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The SoC with the Forward pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant uart-no-hold: must fail) *** FAILED ***
+[info]   List("t5bus-uart: exit 3: case 1 failed") was not empty
+[info]   t5bus-uart: exit 3: case 1 failed (RiscvTestsSpec.scala:42)
+[info]   + rv32ui: 40 of 40 passed
+[info]   + rv32um: 8 of 8 passed
+[info]   + t3mi: 9 of 9 passed
+[info]   + t5bus: 3 of 4 passed
+[info] Run completed in 47 seconds, 699 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.soc.RiscvTestsSpec
+[error] (soc / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 52 s, completed 2026年12月16日 上午2:18:11
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+OK: MUTANT=uart-no-hold failed as expected
+--- MUTANT=sra ---
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+cd /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu && MUTANT=sra sbt -batch -Dmycpu.build=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build "soc/testOnly mycpu.soc.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Homebrew Java 17.0.16)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The SoC with the Forward pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant sra: must fail) *** FAILED ***
+[info]   List("rv32ui-lui: instruction 17 (cycle 38):
+[info]     core:  80000044  4010d093  srai ra, ra, 1           ra <- 0x7ffff800
+[info]     model: 80000044  4010d093  srai ra, ra, 1           ra <- 0xfffff800
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffff800, model 0xfffff800
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000034  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       80000038  04709a63  bne ra, t2, 0x8000008c
+[info]       8000003c  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000040  fffff0b7  lui ra, 0xfffff          ra <- 0xfffff000", "rv32ui-sra: instruction 20 (cycle 41):
+[info]     core:  80000050  40c5d733  sra a4, a1, a2           a4 <- 0x40000000
+[info]     model: 80000050  40c5d733  sra a4, a1, a2           a4 <- 0xc0000000
+[info]     fields that differ:
+[info]       rdValue: core 0x40000000, model 0xc0000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000040  58771463  bne a4, t2, 0x800005c8
+[info]       80000044  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000048  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]       8000004c  00100613  addi a2, zero, 1         a2 <- 0x00000001", "rv32ui-srai: instruction 18 (cycle 39):
+[info]     core:  80000048  4016d713  srai a4, a3, 1           a4 <- 0x40000000
+[info]     model: 80000048  4016d713  srai a4, a3, 1           a4 <- 0xc0000000
+[info]     fields that differ:
+[info]       rdValue: core 0x40000000, model 0xc0000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       8000003c  2a771463  bne a4, t2, 0x800002e4
+[info]       80000040  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000044  800006b7  lui a3, 0x80000          a3 <- 0x80000000") was not empty
+[info]   rv32ui-lui: instruction 17 (cycle 38):
+[info]     core:  80000044  4010d093  srai ra, ra, 1           ra <- 0x7ffff800
+[info]     model: 80000044  4010d093  srai ra, ra, 1           ra <- 0xfffff800
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffff800, model 0xfffff800
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000034  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       80000038  04709a63  bne ra, t2, 0x8000008c
+[info]       8000003c  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000040  fffff0b7  lui ra, 0xfffff          ra <- 0xfffff000
+[info]   rv32ui-sra: instruction 20 (cycle 41):
+[info]     core:  80000050  40c5d733  sra a4, a1, a2           a4 <- 0x40000000
+[info]     model: 80000050  40c5d733  sra a4, a1, a2           a4 <- 0xc0000000
+[info]     fields that differ:
+[info]       rdValue: core 0x40000000, model 0xc0000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000040  58771463  bne a4, t2, 0x800005c8
+[info]       80000044  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000048  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]       8000004c  00100613  addi a2, zero, 1         a2 <- 0x00000001
+[info]   rv32ui-srai: instruction 18 (cycle 39):
+[info]     core:  80000048  4016d713  srai a4, a3, 1           a4 <- 0x40000000
+[info]     model: 80000048  4016d713  srai a4, a3, 1           a4 <- 0xc0000000
+[info]     fields that differ:
+[info]       rdValue: core 0x40000000, model 0xc0000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       8000003c  2a771463  bne a4, t2, 0x800002e4
+[info]       80000040  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000044  800006b7  lui a3, 0x80000          a3 <- 0x80000000 (RiscvTestsSpec.scala:42)
+[info]   + rv32ui: 37 of 40 passed
+[info]   + rv32um: 8 of 8 passed
+[info]   + t3mi: 9 of 9 passed
+[info]   + t5bus: 4 of 4 passed
+[info] Run completed in 43 seconds, 225 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.soc.RiscvTestsSpec
+[error] (soc / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 48 s, completed 2026年12月16日 上午2:19:09
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+OK: MUTANT=sra failed as expected
+=== 9. make -C 5-soc bench ===
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+  TOPGEN   soc/runMain mycpu.soc.Emit /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-stall/gen uartDivider=16 variant=Stall divLatency=34 tickDivisor=1 syncRead=1 ramWait=0 bootRom=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/sw/boot/boot.bin
+  VERILATE /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-stall/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+task  variant  arch         benchmark         cycles   instret  cpi    score  score_unit         run_cycles  run_instret  run_cpi  exit  hpm_cycles  hpm_instret  hpm1  hpm2    hpm3  hpm4    hpm5    hpm6    hpm7    hpm8
+T5    Stall    rv32i_zicsr  dhrystone         592545   244520   2.423  480    DMIPS/MHz*1000     683070      285840       2.390    0     592599      244541       0     43509   0     121000  87018   43509   96503   28
+T5    Stall    rv32i_zicsr  duremark          4265194  1909832  2.233  4689   DureMark/MHz*1000  4357413     1951748      2.233    0     4265479     1909846      0     396716  0     832878  793432  396716  332555  52
+T5    Stall    rv32i_zicsr  qrcode-table-L    2220584  1071305  2.073  -      -                  11636071    5613035      2.073    0     2220608     1071321      0     194121  0     439799  388242  194121  127091  34
+T5    Stall    rv32i_zicsr  qrcode-table-M    2200430  1061124  2.074  -      -                  11636071    5613035      2.073    0     2200454     1061140      0     189879  0     438621  379758  189879  131022  34
+T5    Stall    rv32i_zicsr  qrcode-table-Q    3005499  1455942  2.064  -      -                  11636071    5613035      2.073    0     3005523     1455958      0     266083  0     583252  532166  266083  168030  34
+T5    Stall    rv32i_zicsr  qrcode-table-H    3869288  1881629  2.056  -      -                  11636071    5613035      2.073    0     3869312     1881645      0     348306  0     737216  696612  348306  205499  34
+T5    Stall    rv32i_zicsr  qrcode-bitwise-L  2350434  1136195  2.069  -      -                  12389611    5995014      2.067    0     2350458     1136211      0     204077  0     477553  408154  204077  124429  34
+T5    Stall    rv32i_zicsr  qrcode-bitwise-M  2414918  1170095  2.064  -      -                  12389611    5995014      2.067    0     2414942     1170111      0     206324  0     498696  412648  206324  127129  34
+T5    Stall    rv32i_zicsr  qrcode-bitwise-Q  3243625  1576474  2.058  -      -                  12389611    5995014      2.067    0     3243649     1576490      0     284323  0     650339  568646  284323  163817  34
+T5    Stall    rv32i_zicsr  qrcode-bitwise-H  4046511  1972502  2.051  -      -                  12389611    5995014      2.067    0     4046535     1972518      0     361340  0     787825  722680  361340  202138  34
+bench-run: wrote /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/bench/t5-parts/Stall-rv32i_zicsr.csv
+task  variant  arch          benchmark         cycles   instret  cpi    score  score_unit         run_cycles  run_instret  run_cpi  exit  hpm_cycles  hpm_instret  hpm1    hpm2    hpm3  hpm4    hpm5    hpm6    hpm7    hpm8
+T5    Stall    rv32im_zicsr  dhrystone         588045   243020   2.420  483    DMIPS/MHz*1000     661666      273354       2.421    0     588099      243041       0       43509   0     118000  87018   43509   96503   28
+T5    Stall    rv32im_zicsr  duremark          2060586  921133   2.237  9705   DureMark/MHz*1000  2116190     941358       2.248    0     2060871     921147       0       142033  0     383438  284066  142033  330135  52
+T5    Stall    rv32im_zicsr  qrcode-table-L    1489058  630122   2.363  -      -                  7683531     3217229      2.388    0     1489082     630138       92174   83410   0     386424  166820  83410   130082  34
+T5    Stall    rv32im_zicsr  qrcode-table-M    1505529  637716   2.361  -      -                  7683531     3217229      2.388    0     1505553     637732       92548   83770   0     390250  167540  83770   133679  34
+T5    Stall    rv32im_zicsr  qrcode-table-Q    1966182  825486   2.382  -      -                  7683531     3217229      2.388    0     1966206     825502       133824  108706  0     508756  217412  108706  171972  34
+T5    Stall    rv32im_zicsr  qrcode-table-H    2448302  1023198  2.393  -      -                  7683531     3217229      2.388    0     2448326     1023214      176936  134044  0     635155  268088  134044  210855  34
+T5    Stall    rv32im_zicsr  qrcode-bitwise-L  1618911  695003   2.329  -      -                  8437120     3599069      2.344    0     1618935     695019       92173   93366   0     424208  186732  93366   127403  34
+T5    Stall    rv32im_zicsr  qrcode-bitwise-M  1720020  746678   2.304  -      -                  8437120     3599069      2.344    0     1720044     746694       92547   100215  0     450355  200430  100215  129769  34
+T5    Stall    rv32im_zicsr  qrcode-bitwise-Q  2204319  946013   2.330  -      -                  8437120     3599069      2.344    0     2204343     946029       133823  126946  0     575876  253892  126946  167743  34
+T5    Stall    rv32im_zicsr  qrcode-bitwise-H  2625553  1114075  2.357  -      -                  8437120     3599069      2.344    0     2625577     1114091      176935  147078  0     685803  294156  147078  207480  34
+bench-run: wrote /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/bench/t5-parts/Stall-rv32im_zicsr.csv
+task  variant  arch         benchmark         cycles   instret  cpi    score  score_unit         run_cycles  run_instret  run_cpi  exit  hpm_cycles  hpm_instret  hpm1  hpm2    hpm3  hpm4   hpm5    hpm6    hpm7    hpm8
+T5    Forward  rv32i_zicsr  dhrystone         483045   244520   1.975  589    DMIPS/MHz*1000     562184      285419       1.970    0     483099      244541       0     43509   0     11500  87018   43509   96503   28
+T5    Forward  rv32i_zicsr  duremark          3491741  1909832  1.828  5727   DureMark/MHz*1000  3567689     1951378      1.828    0     3491984     1909846      0     396716  0     59383  793432  396716  332555  52
+T5    Forward  rv32i_zicsr  qrcode-table-L    1820626  1071305  1.699  -      -                  9566887     5611223      1.705    0     1820650     1071321      0     194121  0     39841  388242  194121  127091  34
+T5    Forward  rv32i_zicsr  qrcode-table-M    1801894  1061124  1.698  -      -                  9566887     5611223      1.705    0     1801918     1061140      0     189879  0     40085  379758  189879  131022  34
+T5    Forward  rv32i_zicsr  qrcode-table-Q    2473953  1455942  1.699  -      -                  9566887     5611223      1.705    0     2473977     1455958      0     266083  0     51706  532166  266083  168030  34
+T5    Forward  rv32i_zicsr  qrcode-table-H    3195015  1881629  1.698  -      -                  9566887     5611223      1.705    0     3195039     1881645      0     348306  0     62943  696612  348306  205499  34
+T5    Forward  rv32i_zicsr  qrcode-bitwise-L  1911762  1136195  1.683  -      -                  10099925    5993158      1.685    0     1911786     1136211      0     204077  0     38881  408154  204077  124429  34
+T5    Forward  rv32i_zicsr  qrcode-bitwise-M  1954786  1170095  1.671  -      -                  10099925    5993158      1.685    0     1954810     1170111      0     206324  0     38564  412648  206324  127129  34
+T5    Forward  rv32i_zicsr  qrcode-bitwise-Q  2643367  1576474  1.677  -      -                  10099925    5993158      1.685    0     2643391     1576490      0     284323  0     50081  568646  284323  163817  34
+T5    Forward  rv32i_zicsr  qrcode-bitwise-H  3320342  1972502  1.683  -      -                  10099925    5993158      1.685    0     3320366     1972518      0     361340  0     61656  722680  361340  202138  34
+bench-run: wrote /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/bench/t5-parts/Forward-rv32i_zicsr.csv
+task  variant  arch          benchmark         cycles   instret  cpi    score  score_unit         run_cycles  run_instret  run_cpi  exit  hpm_cycles  hpm_instret  hpm1    hpm2    hpm3  hpm4   hpm5    hpm6    hpm7    hpm8
+T5    Forward  rv32im_zicsr  dhrystone         481545   243020   1.982  590    DMIPS/MHz*1000     546127      273310       1.998    0     481599      243041       0       43509   0     11500  87018   43509   96503   28
+T5    Forward  rv32im_zicsr  duremark          1736373  921133   1.885  11518  DureMark/MHz*1000  1781611     941354       1.893    0     1736616     921147       0       142033  0     59183  284066  142033  330135  52
+T5    Forward  rv32im_zicsr  qrcode-table-L    1145968  630122   1.819  -      -                  5920339     3217141      1.840    0     1145992     630138       92174   83410   0     43334  166820  83410   130082  34
+T5    Forward  rv32im_zicsr  qrcode-table-M    1158504  637716   1.817  -      -                  5920339     3217141      1.840    0     1158528     637732       92548   83770   0     43225  167540  83770   133679  34
+T5    Forward  rv32im_zicsr  qrcode-table-Q    1513644  825486   1.834  -      -                  5920339     3217141      1.840    0     1513668     825502       133824  108706  0     56218  217412  108706  171972  34
+T5    Forward  rv32im_zicsr  qrcode-table-H    1882096  1023198  1.839  -      -                  5920339     3217141      1.840    0     1882120     1023214      176936  134044  0     68949  268088  134044  210855  34
+T5    Forward  rv32im_zicsr  qrcode-bitwise-L  1237076  695003   1.780  -      -                  6453110     3598981      1.793    0     1237100     695019       92173   93366   0     42373  186732  93366   127403  34
+T5    Forward  rv32im_zicsr  qrcode-bitwise-M  1311368  746678   1.756  -      -                  6453110     3598981      1.793    0     1311392     746694       92547   100215  0     41703  200430  100215  129769  34
+T5    Forward  rv32im_zicsr  qrcode-bitwise-Q  1683035  946013   1.779  -      -                  6453110     3598981      1.793    0     1683059     946029       133823  126946  0     54592  253892  126946  167743  34
+T5    Forward  rv32im_zicsr  qrcode-bitwise-H  2007411  1114075  1.802  -      -                  6453110     3598981      1.793    0     2007435     1114091      176935  147078  0     67661  294156  147078  207480  34
+bench-run: wrote /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/bench/t5-parts/Forward-rv32im_zicsr.csv
+  TOPGEN   soc/runMain mycpu.soc.Emit /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-earlybranch/gen uartDivider=16 variant=EarlyBranch divLatency=34 tickDivisor=1 syncRead=1 ramWait=0 bootRom=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/sw/boot/boot.bin
+  VERILATE /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t5-earlybranch/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+task  variant      arch         benchmark         cycles   instret  cpi    score  score_unit         run_cycles  run_instret  run_cpi  exit  hpm_cycles  hpm_instret  hpm1  hpm2    hpm3  hpm4    hpm5    hpm6    hpm7    hpm8
+T5    EarlyBranch  rv32i_zicsr  dhrystone         442542   244520   1.810  643    DMIPS/MHz*1000     512277      285371       1.795    0     442590      244541       0     43509   0     35000   23009   43509   96503   28
+T5    EarlyBranch  rv32i_zicsr  duremark          3353664  1909832  1.756  5963   DureMark/MHz*1000  3421660     1951484      1.753    0     3353885     1909846      0     396716  0     327609  387101  396716  332555  58
+T5    EarlyBranch  rv32i_zicsr  qrcode-table-L    1683218  1071305  1.571  -      -                  8811046     5611447      1.570    0     1683240     1071321      0     194121  0     100752  189921  194121  127091  34
+T5    EarlyBranch  rv32i_zicsr  qrcode-table-M    1668093  1061124  1.572  -      -                  8811046     5611447      1.570    0     1668115     1061140      0     189879  0     100690  185350  189879  131022  34
+T5    EarlyBranch  rv32i_zicsr  qrcode-table-Q    2282851  1455942  1.568  -      -                  8811046     5611447      1.570    0     2282873     1455958      0     266083  0     131532  261236  266083  168030  34
+T5    EarlyBranch  rv32i_zicsr  qrcode-table-H    2942240  1881629  1.564  -      -                  8811046     5611447      1.570    0     2942262     1881645      0     348306  0     163435  343343  348306  205499  34
+T5    EarlyBranch  rv32i_zicsr  qrcode-bitwise-L  1763532  1136195  1.552  -      -                  9280865     5993298      1.549    0     1763554     1136211      0     204077  0     99792   199011  204077  124429  34
+T5    EarlyBranch  rv32i_zicsr  qrcode-bitwise-M  1802881  1170095  1.541  -      -                  9280865     5993298      1.549    0     1802903     1170111      0     206324  0     99169   200136  206324  127129  34
+T5    EarlyBranch  rv32i_zicsr  qrcode-bitwise-Q  2432276  1576474  1.543  -      -                  9280865     5993298      1.549    0     2432298     1576490      0     284323  0     129907  277727  284323  163817  34
+T5    EarlyBranch  rv32i_zicsr  qrcode-bitwise-H  3053224  1972502  1.548  -      -                  9280865     5993298      1.549    0     3053246     1972518      0     361340  0     162148  355068  361340  202138  34
+bench-run: wrote /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/bench/t5-parts/EarlyBranch-rv32i_zicsr.csv
+task  variant      arch          benchmark         cycles   instret  cpi    score  score_unit         run_cycles  run_instret  run_cpi  exit  hpm_cycles  hpm_instret  hpm1    hpm2    hpm3  hpm4    hpm5    hpm6    hpm7    hpm8
+T5    EarlyBranch  rv32im_zicsr  dhrystone         441042   243020   1.815  645    DMIPS/MHz*1000     498813      273310       1.825    0     441090      243041       0       43509   0     35000   23009   43509   96503   28
+T5    EarlyBranch  rv32im_zicsr  duremark          1686780  921133   1.831  11856  DureMark/MHz*1000  1728351     941379       1.836    0     1687001     921147       0       142033  0     163009  130619  142033  330135  58
+T5    EarlyBranch  rv32im_zicsr  qrcode-table-L    1117811  630122   1.774  -      -                  5758403     3217163      1.790    0     1117833     630138       92174   83410   0     106436  75559   83410   130082  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-table-M    1130118  637716   1.772  -      -                  5758403     3217163      1.790    0     1130140     637732       92548   83770   0     106402  75975   83770   133679  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-table-Q    1478932  825486   1.792  -      -                  5758403     3217163      1.790    0     1478954     825502       133824  108706  0     139760  99156   108706  171972  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-table-H    1842356  1023198  1.801  -      -                  5758403     3217163      1.790    0     1842378     1023214      176936  134044  0     174400  122895  134044  210855  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-bitwise-L  1198092  695003   1.724  -      -                  6228555     3599025      1.731    0     1198114     695019       92173   93366   0     105467  84652   93366   127403  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-bitwise-M  1264873  746678   1.694  -      -                  6228555     3599025      1.731    0     1264895     746694       92547   100215  0     104872  90764   100215  129769  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-bitwise-Q  1628329  946013   1.721  -      -                  6228555     3599025      1.731    0     1628351     946029       133823  126946  0     138126  115650  126946  167743  34
+T5    EarlyBranch  rv32im_zicsr  qrcode-bitwise-H  1953323  1114075  1.753  -      -                  6228555     3599025      1.731    0     1953345     1114091      176935  147078  0     173104  134623  147078  207480  34
+bench-run: wrote /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/bench/t5-parts/EarlyBranch-rv32im_zicsr.csv
+bench: wrote /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/bench/t5.csv (6 configurations)
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/5-soc'
+=== ALL STEPS DONE ===
