@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "N26140820",
+ "email": "vickyyyyy2525@gmail.com",
+ "head": "96464a8ca045cd51cb453d25b48c07398cdd49fa",
+ "base": "b2f9c1b53e9c8f9e844563b90b9a60033e6d339e",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "767645333333d9281ab96c55a0f0b0f14aa2783ac351d9de14f8b84029511cae",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 485,
+   "exercise": "4.4",
+   "quote": "  serial_wait   := head.valid && serializing && (ex.valid || mem.valid)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This expression decides whether a valid serializing instruction in ID must stall because older instructions still occupy EX or MEM and have not committed yet. Its value matters during the cycle the serializing instruction sits in ID waiting to issue, and it is read directly by id_issue and id_bubble."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+   "line": 81,
+   "exercise": "4.2",
+   "quote": "    (ex_haz && io.ex.late) ||",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "When a load instruction sits in EX (io.ex.late is true) and the immediately following consumer in ID reads its destination register (ex_haz is true), this term evaluates to true to insert a one-cycle load-use stall. Without it, HazardSpec fails because the consumer advances into EX before the loaded data exists in MEM."
+  }
+ ],
+ "answered_at": "2026-12-15T22:37:35+0800"
+}
