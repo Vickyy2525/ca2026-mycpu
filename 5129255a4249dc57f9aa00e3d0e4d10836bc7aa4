@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "N26140820",
+ "email": "vickyyyyy2525@gmail.com",
+ "head": "5129255a4249dc57f9aa00e3d0e4d10836bc7aa4",
+ "base": "57057d010e93b84cfe002fa44161410a712e41c4",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "9ca362ed2cfa6feb17e6172adc2288b65c481bc51f04d1d785b4023e8679db63",
+ "questions": [
+  {
+   "file": "software/programs/quiz-sine/routines.S",
+   "line": 31,
+   "exercise": null,
+   "quote": "    andi    a1, a1, 1           # neg = bit 11",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "This instruction masks off bits above bit 11 after shifting right by 11, ensuring the return value neg is strictly 0 or 1 even when the input angle exceeds 4095 or is negative. Removing it saves 1 instruction and 1 cycle per call on a pipelined core (no data hazard), but breaks the contract by returning full-turn bits in a1."
+  },
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 137,
+   "exercise": null,
+   "quote": "    slli    a0, a0, 16",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "The instruction reads a0 (x10) as its source operand and writes the shifted 32-bit value back into a0 (x10). Under the RISC-V ilp32 calling convention, a0 is a caller-saved argument/return register that the callee may freely clobber, provided the routine places the final leading-zero count in a0 before ret and leaves sp and callee-saved registers s0–s11 unchanged."
+  }
+ ],
+ "answered_at": "2026-12-16T04:09:02+0800"
+}
