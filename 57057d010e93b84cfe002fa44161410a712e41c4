@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "N26140820",
+ "email": "vickyyyyy2525@gmail.com",
+ "head": "57057d010e93b84cfe002fa44161410a712e41c4",
+ "base": "96464a8ca045cd51cb453d25b48c07398cdd49fa",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "fc64b910ca0061ec24421dfe8557aca445370497222e4f811646b655e2c89400",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 284,
+   "exercise": "5.8",
+   "quote": "    swap_pending := swap_req",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Writing swap_pending := swap_req inside the vblank_start branch clears any prior request that just executed while preserving a new swap write arriving in that exact cycle. If it were written as swap_pending := false.B instead, a simultaneous write to CTRL.swap during vblank_start would be silently dropped and never execute."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 227,
+   "exercise": "5.2",
+   "quote": "    w_held := false.B",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Placing w_held := false.B in the elsewhen(io.slave.b.fire) branch ensures it clears only when no new write starts in the same cycle. If this branch came before when(w_free && aw_valid) or checked !aw_valid incorrectly, back-to-back writes during b.fire would lose their lock, letting w_free reset aw_done and w_done prematurely and deadlocking the arbiter."
+  }
+ ],
+ "answered_at": "2026-12-16T02:45:44+0800"
+}
