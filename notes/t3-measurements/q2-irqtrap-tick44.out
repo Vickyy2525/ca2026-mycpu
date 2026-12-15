@@ -1,0 +1,9 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'
+  PREDICT T3.Q2: notes/t3-q2.md at b2f9c1b53e, pushed
+/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3-tick44/Vsim +elf=../build/sw/mycpu/rv32im_zicsr/irqtrap.elf +max-cycles=500000000 +stamp='id=N26140820 email=vickyyyyy2525@gmail.com head=b2f9c1b53e9c+ nonce=4d268bb30e4f pred=T3.Q2@b2f9c1b53e'
+checksum: 88080046
+ticks: 6
+wfi: 2 more ticks, woken at least twice
+mie: 00000000, mip.MTIP: 1, bad causes: 0
+perf: 0 of 8 ticks landed in the checksum
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'

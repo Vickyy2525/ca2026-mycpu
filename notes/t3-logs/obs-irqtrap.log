@@ -1,0 +1,6 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'
+  OBS      irqtrap on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/Vsim (cycles 0 +0)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/irqtrap/bundle: 35528 cycles from 0 in 35 chunks (29916534 bytes), 31558 retire records equal to the log, run exit=0 after 35528 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/irqtrap/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at 9c047578d211+, nonce 428d5ff559a6
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/irqtrap/bundle: schema 1.2, 35528 cycles from 0, 31558 retire records equal to the log line for line, cycles=35528 as its end line
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'

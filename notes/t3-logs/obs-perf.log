@@ -1,0 +1,6 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'
+  OBS      perf on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/Vsim (cycles 0 +0)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/perf/bundle: 17028 cycles from 0 in 17 chunks (13774990 bytes), 12846 retire records equal to the log, run exit=0 after 17028 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/perf/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at 9c047578d211+, nonce 4f622301c492
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/perf/bundle: schema 1.2, 17028 cycles from 0, 12846 retire records equal to the log line for line, cycles=17028 as its end line
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'

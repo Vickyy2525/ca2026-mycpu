@@ -1,0 +1,11 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'
+/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/Vsim +elf=../build/sw/mycpu/rv32im_zicsr/q1-irqdiv.elf +max-cycles=500000000 +stamp='id=N26140820 email=vickyyyyy2525@gmail.com head=b2f9c1b53e9c+ nonce=845eda55582e' +retire-log=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/notes/t3-measurements/q1-irqdiv.log
+checksum: b3c1e4cd
+ticks: 6
+wfi: 2 more ticks, woken at least twice
+mie: 00000000, mip.MTIP: 1, bad causes: 0
+perf: 6 of 8 ticks landed in the checksum
+hpm: mcycle 144548 minstret 37488
+hpm: e1 103102 e2 3896 e3 8 e4 0 e5 0 e6 0 e7 0 e8 3958
+hpm: cycles-instret 107060 partition 107060
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'

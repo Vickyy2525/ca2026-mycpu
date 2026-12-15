@@ -1,0 +1,8 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'
+  PREDICT T3.Q2: notes/t3-q2.md at b2f9c1b53e, pushed
+  TOPGEN   csrTrap/runMain mycpu.csrtrap.Emit /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3-tick44/gen uartDivider=16 divLatency=34 tickDivisor=44
+  PREDICT T3.Q2: notes/t3-q2.md at b2f9c1b53e, pushed
+  VERILATE /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3-tick44/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  PREDICT T3.Q2: notes/t3-q2.md at b2f9c1b53e, pushed
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'

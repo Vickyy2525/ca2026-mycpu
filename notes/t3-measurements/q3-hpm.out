@@ -1,0 +1,12 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'
+/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/Vsim +elf=../build/sw/mycpu/rv32im_zicsr/q3-hpm.elf +max-cycles=500000000 +stamp='id=N26140820 email=vickyyyyy2525@gmail.com head=b2f9c1b53e9c+ nonce=c44a493a9440'
+A: work 00000181
+A: mcycle 1372 minstret 284
+A: e1 1088 e2 47 e3 0 e4 0 e5 0 e6 0 e7 0 e8 0
+A: cycles-instret 1088 partition 1088 OK
+B: work 00000181
+B: mcycle 1378 minstret 290
+B: e1 1088 e2 47 e3 0 e4 0 e5 0 e6 0 e7 0 e8 0
+B: cycles-instret 1088 partition 1088 OK
+delta B-A: mcycle 6 minstret 6 e1 0 e2 0
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'

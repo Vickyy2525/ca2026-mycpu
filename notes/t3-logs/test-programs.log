@@ -1,0 +1,92 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'
+  TOPGEN   csrTrap/runMain mycpu.csrtrap.Emit /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/gen uartDivider=16 divLatency=34 tickDivisor=1
+  VERILATE /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+PASS add (exit 0,        1 lines, cycles=573 instret=573)
+PASS lw (exit 0,        1 lines, cycles=358 instret=358)
+PASS beq (exit 0,        1 lines, cycles=214 instret=214)
+PASS fibonacci (exit 0,        6 lines, cycles=2552643 instret=2552643)
+PASS quicksort (exit 0,        2 lines, cycles=26153 instret=25609)
+PASS sb (exit 0,       11 lines, cycles=14664 instret=10040)
+PASS strings (exit 0,        9 lines, cycles=13605 instret=8573)
+PASS muldiv (exit 0,       31 lines, cycles=176923 instret=92357)
+PASS jit (exit 42,        1 lines, cycles=795 instret=795)
+PASS qrcode (exit 0,      132 lines, cycles=3722192 instret=3215286)
+PASS dhrystone (exit 0,       17 lines, cycles=276147 instret=272951)
+PASS duremark (exit 0,        7 lines, cycles=945691 instret=940863)
+PASS ecall (exit 0,        8 lines, cycles=4889 instret=4745)
+PASS irqtrap (exit 0,        4 lines, cycles=35528 instret=31550)
+PASS perf (exit 0,        4 lines, cycles=17028 instret=12846)
+FAIL quiz-arith: console output differs from programs/quiz-arith/expected.txt
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.tQuXRwK2W5/want	2026-12-15 20:17:56
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.tQuXRwK2W5/got	2026-12-15 20:17:56
+@@ -1,7 +1,7 @@
+-quiz: mulu ok
+-quiz: qmul15 ok
+-quiz: udivmod ok
+-quiz: isqrt ok
+-quiz: smin ok
+-quiz: clz5 ok
+-quiz: quiz-arith complete
++quiz: mulu FAILED 4677 of 9698 checks, first: mulu(700, 91) = 0, not 63700
++quiz: qmul15 FAILED 4958 of 10096 checks, first: qmul15(24576, 8192) = 0, not 6144
++quiz: udivmod FAILED 4134 of 8352 checks, first: udivmod(50000, 7) = 0 r 0, not 7142 r 6
++quiz: isqrt FAILED 1629 of 3370 checks, first: isqrt(1) = 0 r 0
++quiz: smin FAILED 3402 of 6882 checks, first: smin(0, -1) = 0
++quiz: clz5 FAILED 1572 of 3258 checks, first: clz5(0xa40) = 0, not 20
++quiz: quiz-arith FAILED
+FAIL quiz-sine: console output differs from programs/quiz-sine/expected.txt
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.tQuXRwK2W5/want	2026-12-15 20:17:57
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.tQuXRwK2W5/got	2026-12-15 20:17:57
+@@ -1,5 +1,5 @@
+-quiz: f32_to_bf16 ok
+-quiz: fold ok
+-quiz: mulq15 ok
+-quiz: sinq ok
+-quiz: quiz-sine complete
++quiz: f32_to_bf16 FAILED 12582 of 25182 checks, first: f32_to_bf16(0x3eaaaaab) = 0x0, not 0x3eab
++quiz: fold FAILED 14395 of 29030 checks, first: fold(512) = (0, 0), not (512, 0)
++quiz: mulq15 FAILED 4601 of 11666 checks, first: mulq15(19200, 19200) = 0, not 11250
++quiz: sinq FAILED 1030 of 3088 checks, first: sinq(256) = 0, not 12530
++quiz: quiz-sine FAILED
+FAIL quiz-nn: console output differs from programs/quiz-nn/expected.txt
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.tQuXRwK2W5/want	2026-12-15 20:17:58
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.tQuXRwK2W5/got	2026-12-15 20:17:58
+@@ -1,7 +1,7 @@
+-quiz: rank ok
+-quiz: slot ok
+-quiz: state_copy ok
+-quiz: mul16 ok
+-quiz: net ok
+-quiz: dfs ok
+-quiz: quiz-nn complete
++quiz: rank FAILED 6724 of 13456 checks, first: rank(1234, 417) = 0, not 1477515
++quiz: slot FAILED 2111 of 4222 checks, first: slot(0) = 0x0, not 0x80006b08
++quiz: state_copy FAILED 112 of 256 checks, first: state_copy(0, 2): byte 0 of the array is 0xc01f3ab0, not 0x8632a542
++quiz: mul16 FAILED 5182 of 10598 checks, first: mul16(1, 1) = 0, not 1
++quiz: net FAILED 373 of 749 checks, first: net(0) = 0, not 15
++quiz: dfs FAILED 317 of 624 checks, first: dfs(0, 0xffffffff) = 0x0, not 0xffffffff
++quiz: quiz-nn FAILED
+FAIL quiz-enc: console output differs from programs/quiz-enc/expected.txt
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.tQuXRwK2W5/want	2026-12-15 20:17:59
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.tQuXRwK2W5/got	2026-12-15 20:17:59
+@@ -1,11 +1,11 @@
+-quiz: mk_i ok
+-quiz: mk_s ok
+-quiz: mk_b ok
+-quiz: mk_j ok
+-quiz: mk_u ok
+-quiz: run_i ok
+-quiz: run_s ok
+-quiz: run_b ok
+-quiz: run_j ok
+-quiz: run_u ok
+-quiz: quiz-enc complete
++quiz: mk_i FAILED 4974 of 9948 checks, first: mk_i(op=0x13, f3=0, rd=1, rs1=3, imm=-2048) = 0x00000000, not 0x80018093
++quiz: mk_s FAILED 4217 of 8434 checks, first: mk_s(f3=0, rs1=2, rs2=7, imm=-2048) = 0x00000000, not 0x80710023
++quiz: mk_b FAILED 4221 of 8442 checks, first: mk_b(f3=0, rs1=2, rs2=7, off=-4096) = 0x00000000, not 0x80710063
++quiz: mk_j FAILED 1537 of 3074 checks, first: mk_j(rd=6, off=2) = 0x00000000, not 0x0020036f
++quiz: mk_u FAILED 1272 of 2544 checks, first: mk_u(op=0x37, rd=1, imm20=0x1) = 0x00000000, not 0x000010b7
++quiz: run_i FAILED 1616 of 1616 checks, first: op-imm f3=0 imm=0: the word 0x00000000 of mk_i is not 0x00050513, so it was not run
+make: *** [../sim/task.mk:261: test-programs] Error 1
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'

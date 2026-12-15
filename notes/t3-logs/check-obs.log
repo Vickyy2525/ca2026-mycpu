@@ -1,0 +1,76 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'
+  OBS      add on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/Vsim (cycles 0 +20000)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/add/bundle: 573 cycles from 0 in 1 chunks (479366 bytes), 573 retire records equal to the log, run exit=0 after 573 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/add/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at 9c047578d211+, nonce d6ba2676809b
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/add/bundle: schema 1.2, 573 cycles from 0, 573 retire records equal to the log line for line, cycles=573 as its end line
+PASS obs add
+  OBS      lw on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/Vsim (cycles 0 +20000)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/lw/bundle: 358 cycles from 0 in 1 chunks (299265 bytes), 358 retire records equal to the log, run exit=0 after 358 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/lw/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at 9c047578d211+, nonce d6ba2676809b
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/lw/bundle: schema 1.2, 358 cycles from 0, 358 retire records equal to the log line for line, cycles=358 as its end line
+PASS obs lw
+  OBS      beq on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/Vsim (cycles 0 +20000)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/beq/bundle: 214 cycles from 0 in 1 chunks (177919 bytes), 214 retire records equal to the log, run exit=0 after 214 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/beq/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at 9c047578d211+, nonce d6ba2676809b
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/beq/bundle: schema 1.2, 214 cycles from 0, 214 retire records equal to the log line for line, cycles=214 as its end line
+PASS obs beq
+  OBS      muldiv on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/Vsim (cycles 0 +20000)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/muldiv/bundle: 20000 cycles from 0 in 20 chunks (15661790 bytes), 12032 retire records equal to the log, run exit=0 after 176923 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/muldiv/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at 9c047578d211+, nonce d6ba2676809b
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/muldiv/bundle: schema 1.2, 20000 cycles from 0, 12032 retire records equal to the log line for line, cycles=176923 as its end line
+PASS obs muldiv
+  OBS      uart on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/Vsim (cycles 0 +20000)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/uart/bundle: 1305 cycles from 0 in 2 chunks (1085236 bytes), 1237 retire records equal to the log, run exit=0 after 1305 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/uart/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at 9c047578d211+, nonce d6ba2676809b
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/uart/bundle: schema 1.2, 1305 cycles from 0, 1237 retire records equal to the log line for line, cycles=1305 as its end line
+PASS obs uart
+  OBS      dhrystone on /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/Vsim (cycles 0 +10000)
+obs-pack: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/dhrystone/bundle: 10000 cycles from 0 in 10 chunks (8431687 bytes), 10000 retire records equal to the log, run exit=0 after 276147 cycles
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/dhrystone/bundle: made by N26140820 (vickyyyyy2525@gmail.com) at 9c047578d211+, nonce d6ba2676809b
+obs-validate: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/obs/dhrystone/bundle: schema 1.2, 10000 cycles from 0, 10000 retire records equal to the log line for line, cycles=276147 as its end line
+PASS obs dhrystone
+PASS obs-tests bundle A validates
+PASS obs-tests A packs again
+PASS obs-tests retire log of run B
+PASS obs-tests UART log of run B
+PASS obs-tests ELF of run B
+PASS obs-tests tests of run B
+PASS obs-tests tests of another run of A's program
+PASS obs-tests bundle A with the log of run B
+PASS obs-tests trace cut in its trailer
+PASS obs-tests trace cut in its records
+PASS obs-tests trace with a record too many
+PASS obs-tests doctored record, manifest unchanged
+PASS obs-tests doctored record, manifest rehashed
+PASS obs-tests doctored record, without the log
+PASS obs-tests dropped record
+PASS obs-tests log with another end
+PASS obs-tests log with a wrong mark
+PASS obs-tests missing data file
+PASS obs-tests 4-bit field of 16
+PASS obs-tests group the manifest does not list
+PASS obs-tests newer schema minor
+PASS obs-tests other schema major
+PASS obs-tests --stores packs
+PASS obs-tests --stores holds the run's 3 stores to the UART
+PASS obs-tests --stores validates
+PASS obs-tests --stores of an empty range
+PASS obs-tests --stores that is no range
+PASS obs-tests doctored store, manifest rehashed
+PASS obs-tests dropped store, manifest rehashed
+PASS obs-tests a store out of order, without the log
+PASS obs-tests a store outside the range, without the log
+PASS obs-tests a byte store of a word, without the log
+PASS obs-tests schema keyword not implemented
+PASS obs-tests schema: integer 1.0 is valid
+PASS obs-tests schema: integer 1.5 is invalid
+PASS obs-tests schema: integer true is invalid
+PASS obs-tests schema: const [1] for [true] is invalid
+PASS obs-tests schema: const {a: 0} for {a: false} is invalid
+PASS obs-tests schema: enum [1] for 1.0 is valid
+PASS obs-tests schema: required on a non-object is valid
+PASS obs-tests schema: maximum on a string is valid
+PASS obs-tests bundle A still validates
+obs-tests: all cases behaved as expected
+PASS obs dhrystone: 10000 cycles in 8435190 bytes (budget 9000000)
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'

@@ -1,0 +1,9 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'
+make -C /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/tests/act4 elfs run TASK=3 SIM=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t3/Vsim
+make[1]: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/tests/act4'
+act4: /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/externals/riscv-arch-test has local changes:
+?? tests/priv/ExceptionsVx/
+make[1]: *** [Makefile:171: check-pin] Error 1
+make[1]: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/tests/act4'
+make: *** [Makefile:121: act4] Error 2
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/3-csr-trap'
