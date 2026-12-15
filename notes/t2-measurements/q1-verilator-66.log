@@ -1,0 +1,5 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/2-rv32im'
+  TOPGEN   rv32im/runMain mycpu.rv32im.Emit /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t2-div66/gen uartDivider=16 divLatency=66
+  VERILATE /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t2-div66/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/2-rv32im'

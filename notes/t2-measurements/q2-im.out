@@ -1,0 +1,24 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/2-rv32im'
+/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t2/Vsim +elf=../build/q2-im/sw/mycpu/rv32im/dhrystone.elf +max-cycles=500000000 +stamp='id=N26140820 email=vickyyyyy2525@gmail.com head=dcc465addfac nonce=72ed21b8badf' +retire-log=/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/notes/t2-measurements/q2-im.log
+Dhrystone(1.1-mc), 200 passes
+IntGlob                    5
+BoolGlob                   1
+Char1Glob                  65
+Char2Glob                  66
+Array1Glob[8]              7
+Array2Glob[8][7]           210
+PtrGlb->Discr              0
+PtrGlb->EnumComp           2
+PtrGlb->IntComp            17
+PtrGlb->StringComp         DHRYSTONE PROGRAM, SOME STRING
+PtrGlbNext->Discr          0
+PtrGlbNext->EnumComp       1
+PtrGlbNext->IntComp        18
+PtrGlbNext->StringComp     DHRYSTONE PROGRAM, SOME STRING
+PtrComp same in both       1
+perf: cycles 97283
+perf: instret 97282
+perf: cycles/loop 486
+perf: DMIPS/MHz*1000 1170
+check: PASS
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/2-rv32im'

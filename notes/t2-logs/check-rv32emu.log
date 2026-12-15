@@ -1,0 +1,26 @@
+PASS add (exit 0, a0 0,        1 lines, cycles=570 instret=570)
+PASS lw (exit 0, a0 0,        1 lines, cycles=355 instret=355)
+PASS beq (exit 0, a0 0,        1 lines, cycles=211 instret=211)
+PASS fibonacci (exit 0, a0 0,        6 lines, cycles=2552640 instret=2552640)
+PASS quicksort (exit 0, a0 0,        2 lines, cycles=26150 instret=25606)
+PASS sb (exit 0, a0 0,       11 lines, cycles=14661 instret=10037)
+PASS strings (exit 0, a0 0,        9 lines, cycles=13602 instret=8570)
+PASS muldiv (exit 0, a0 0,       31 lines, cycles=176920 instret=92354)
+PASS jit (exit 42, a0 42,        1 lines, cycles=792 instret=792)
+PASS qrcode (exit 0, a0 0,      132 lines, cycles=3704176 instret=3205294)
+PASS dhrystone (exit 0, a0 0,       17 lines, cycles=272217 instret=270653)
+PASS duremark (exit 0, a0 0,        7 lines, cycles=941560 instret=938432)
+PASS quiz-arith (exit 6, a0 6,        7 lines, cycles=2697960 instret=2517624)
+PASS quiz-sine (exit 4, a0 4,        5 lines, cycles=4124173 instret=4116081)
+FAIL quiz-nn: console output differs from rv32emu
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.lrtFIburqA/want	2026-12-15 17:30:42
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.lrtFIburqA/got	2026-12-15 17:30:42
+@@ -1,5 +1,5 @@
+ quiz: rank FAILED 6724 of 13456 checks, first: rank(1234, 417) = 0, not 1477515
+-quiz: slot FAILED 2111 of 4222 checks, first: slot(0) = 0x0, not 0x80006b08
++quiz: slot FAILED 2111 of 4222 checks, first: slot(0) = 0x0, not 0x80006e58
+ quiz: state_copy FAILED 112 of 256 checks, first: state_copy(0, 2): byte 0 of the array is 0xc01f3ab0, not 0x8632a542
+ quiz: mul16 FAILED 5182 of 10598 checks, first: mul16(1, 1) = 0, not 1
+ quiz: net FAILED 373 of 749 checks, first: net(0) = 0, not 15
+PASS quiz-enc (exit 10, a0 10,       11 lines, cycles=3229601 instret=3218449)
+make: *** [../sim/task.mk:265: check-rv32emu] Error 1
