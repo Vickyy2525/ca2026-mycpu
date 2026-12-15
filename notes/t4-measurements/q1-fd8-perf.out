@@ -1,0 +1,19 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/4-pipeline'
+  PREDICT T4.Q1: notes/t4-q1.md at 96464a8ca0, pushed
+/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t4-forward-i3-d4-fd8/Vsim +elf=../build/sw/mycpu/rv32im_zicsr/perf.elf +max-cycles=500000000 +stamp='id=N26140820 email=vickyyyyy2525@gmail.com head=96464a8ca045+ nonce=52c8483f11a1 pred=T4.Q1@96464a8ca0' +retire-log=../notes/t4-measurements/q1-fd8-perf.retire.log
+work: 50cc2483
+perf: mcycle 4767
+perf: minstret 1410
+perf: event 1 (divider busy) 2142
+perf: event 2 (taken branch or jump) 128
+perf: event 3 (trap taken) 0
+perf: event 4 (load-use stall) 63
+perf: event 5 (flush bubble) 256
+perf: event 6 (I-side wait) 384
+perf: event 7 (D-side wait) 508
+perf: event 8 (other) 4
+partition: mcycle - minstret equals the sum of events 1, 4, 5, 6, 7, 8
+traps in the loop: 0
+taken branches counted: yes
+cycles=44625 instret=13000
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/4-pipeline'

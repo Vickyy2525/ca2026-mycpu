@@ -1,0 +1,12 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/4-pipeline'
+/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t4-forward/Vsim +elf=../build/sw/mycpu/rv32im_zicsr/q2-lnnu.elf +max-cycles=500000000 +stamp='id=N26140820 email=vickyyyyy2525@gmail.com head=96464a8ca045+ nonce=c0ec5524a395' +retire-log=../notes/t4-measurements/q2-lnnu-Forward.retire.log
+q2-lnnu: result 4096 N 256
+q2-lnnu: mcycle 2568
+q2-lnnu: minstret 2054
+q2-lnnu: LoadUseStall 0
+q2-lnnu: FlushBubble 510
+q2-lnnu: DataWait 0
+q2-lnnu: Other 4
+q2-lnnu: stall_per_iter 0
+cycles=11195 instret=6807
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/4-pipeline'

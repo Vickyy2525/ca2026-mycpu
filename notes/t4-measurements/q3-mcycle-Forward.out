@@ -1,0 +1,12 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/4-pipeline'
+/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t4-forward/Vsim +elf=../build/sw/mycpu/rv32im_zicsr/q3-mcycle.elf +max-cycles=500000000 +stamp='id=N26140820 email=vickyyyyy2525@gmail.com head=96464a8ca045+ nonce=c0a0ab55e0fd' +retire-log=../notes/t4-measurements/q3-mcycle-Forward.retire.log
+q3-mcycle: delta_sum 1022 N 128
+q3-mcycle: mcycle 1032
+q3-mcycle: minstret 516
+q3-mcycle: LoadUseStall 0
+q3-mcycle: FlushBubble 254
+q3-mcycle: Other 262
+q3-mcycle: cpi 1032/516
+q3-mcycle: other_per_csrr_approx 2
+cycles=11110 instret=5892
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/4-pipeline'

@@ -1,0 +1,5 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/4-pipeline'
+/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t4-earlybranch/Vsim +elf=../build/sw/mycpu/rv32im_zicsr/hazards.elf +max-cycles=500000000 +stamp='id=N26140820 email=vickyyyyy2525@gmail.com head=96464a8ca045+ nonce=7df774c2e545' +retire-log=../notes/t4-measurements/hazards-EarlyBranch.retire.log
+hazards: 21 sequences
+cycles=650 instret=504
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/4-pipeline'

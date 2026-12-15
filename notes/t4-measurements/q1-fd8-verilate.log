@@ -1,0 +1,8 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/4-pipeline'
+  PREDICT T4.Q1: notes/t4-q1.md at 96464a8ca0, pushed
+  TOPGEN   pipeline/runMain mycpu.pipeline.Emit /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t4-forward-i3-d4-fd8/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 iWait=3 dWait=4 fetchDepth=8
+  PREDICT T4.Q1: notes/t4-q1.md at 96464a8ca0, pushed
+  VERILATE /Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t4-forward-i3-d4-fd8/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  PREDICT T4.Q1: notes/t4-q1.md at 96464a8ca0, pushed
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/4-pipeline'

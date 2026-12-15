@@ -1,0 +1,6 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/4-pipeline'
+  PREDICT T4.Q1: notes/t4-q1.md at 96464a8ca0, pushed
+/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/build/t4-forward-i3-d4-fd1/Vsim +elf=../build/sw/mycpu/rv32im_zicsr/add.elf +max-cycles=500000000 +stamp='id=N26140820 email=vickyyyyy2525@gmail.com head=96464a8ca045+ nonce=17273357b8ee pred=T4.Q1@96464a8ca0' +retire-log=../notes/t4-measurements/q1-fd1-add.retire.log
+add: 1234 + -34 = 1200, twice 2400, 0x7fffffff + 1 = 0x80000000
+cycles=3132 instret=573
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/4-pipeline'
