@@ -41,49 +41,51 @@ quiz_slot:                      # a0 = quiz_states + 130 * i, i = a0
 
     .globl quiz_state_copy
     .type quiz_state_copy, @function
-quiz_state_copy:                # element dst = element src (130 bytes, 8x unrolled, leaf)
+quiz_state_copy:                # 130 bytes, fully unrolled, zero loop branches
     lui     t0, %hi(quiz_states)
     addi    t0, t0, %lo(quiz_states)
     slli    t1, a0, 7
     slli    t2, a0, 1
     add     t1, t1, t2
     add     a0, t0, t1          # dst ptr
-
     slli    t1, a1, 7
     slli    t2, a1, 1
     add     t1, t1, t2
     add     a1, t0, t1          # src ptr
 
-    addi    t1, a1, 128         # end ptr for 32 words
-1:
-    lw      t2, 0(a1)
-    lw      t3, 4(a1)
-    lw      t4, 8(a1)
-    lw      t5, 12(a1)
-    sw      t2, 0(a0)
-    sw      t3, 4(a0)
-    sw      t4, 8(a0)
-    sw      t5, 12(a0)
-    lw      t2, 16(a1)
-    lw      t3, 20(a1)
-    lw      t4, 24(a1)
-    lw      t5, 28(a1)
-    sw      t2, 16(a0)
-    sw      t3, 20(a0)
-    sw      t4, 24(a0)
-    sw      t5, 28(a0)
-    addi    a1, a1, 32
-    addi    a0, a0, 32
-    bne     a1, t1, 1b
+    # bytes 0..31
+    lw      t0, 0(a1);  lw t1, 4(a1);  lw t2, 8(a1);  lw t3, 12(a1)
+    lw      t4, 16(a1); lw t5, 20(a1); lw t6, 24(a1); lw a2, 28(a1)
+    sw      t0, 0(a0);  sw t1, 4(a0);  sw t2, 8(a0);  sw t3, 12(a0)
+    sw      t4, 16(a0); sw t5, 20(a0); sw t6, 24(a0); sw a2, 28(a0)
 
-    lhu     t2, 0(a1)
-    sh      t2, 0(a0)
+    # bytes 32..63
+    lw      t0, 32(a1); lw t1, 36(a1); lw t2, 40(a1); lw t3, 44(a1)
+    lw      t4, 48(a1); lw t5, 52(a1); lw t6, 56(a1); lw a2, 60(a1)
+    sw      t0, 32(a0); sw t1, 36(a0); sw t2, 40(a0); sw t3, 44(a0)
+    sw      t4, 48(a0); sw t5, 52(a0); sw t6, 56(a0); sw a2, 60(a0)
+
+    # bytes 64..95
+    lw      t0, 64(a1); lw t1, 68(a1); lw t2, 72(a1); lw t3, 76(a1)
+    lw      t4, 80(a1); lw t5, 84(a1); lw t6, 88(a1); lw a2, 92(a1)
+    sw      t0, 64(a0); sw t1, 68(a0); sw t2, 72(a0); sw t3, 76(a0)
+    sw      t4, 80(a0); sw t5, 84(a0); sw t6, 88(a0); sw a2, 92(a0)
+
+    # bytes 96..127
+    lw      t0, 96(a1);  lw t1, 100(a1); lw t2, 104(a1); lw t3, 108(a1)
+    lw      t4, 112(a1); lw t5, 116(a1); lw t6, 120(a1); lw a2, 124(a1)
+    sw      t0, 96(a0);  sw t1, 100(a0); sw t2, 104(a0); sw t3, 108(a0)
+    sw      t4, 112(a0); sw t5, 116(a0); sw t6, 120(a0); sw a2, 124(a0)
+
+    # remaining 2 bytes (128..129)
+    lhu     t0, 128(a1)
+    sh      t0, 128(a0)
     ret
     .size quiz_state_copy, .-quiz_state_copy
 
     .globl quiz_mul16
     .type quiz_mul16, @function
-quiz_mul16:                     # a0 = a * b mod 2^32, a = a0, b = a1 in [-4096, 4096]
+quiz_mul16:                     # a0 = a * b mod 2^32, b in [-4096, 4096] (4x unrolled)
     mv      t2, a1
     bgez    a1, 1f
     neg     a1, a1
@@ -93,11 +95,26 @@ quiz_mul16:                     # a0 = a * b mod 2^32, a = a0, b = a1 in [-4096,
     beqz    a1, 4f
 2:
     andi    t1, a1, 1
-    beqz    t1, 3f
+    beqz    t1, 21f
     add     a0, a0, t0
-3:
-    slli    t0, t0, 1
-    srli    a1, a1, 1
+21:
+    andi    t1, a1, 2
+    beqz    t1, 22f
+    slli    t3, t0, 1
+    add     a0, a0, t3
+22:
+    andi    t1, a1, 4
+    beqz    t1, 23f
+    slli    t3, t0, 2
+    add     a0, a0, t3
+23:
+    andi    t1, a1, 8
+    beqz    t1, 24f
+    slli    t3, t0, 3
+    add     a0, a0, t3
+24:
+    slli    t0, t0, 4
+    srli    a1, a1, 4
     bnez    a1, 2b
 4:
     bgez    t2, 5f
@@ -132,13 +149,23 @@ quiz_net:                       # a0 = sine of u in Q4.12, u = a0, tables at a1 
     beqz    t2, 12f
     add     a0, a0, t0
 12:
-    slli    t0, t0, 1
     andi    t2, t1, 2
     beqz    t2, 13f
-    add     a0, a0, t0
+    slli    t5, t0, 1
+    add     a0, a0, t5
 13:
-    slli    t0, t0, 1
-    srli    t1, t1, 2
+    andi    t2, t1, 4
+    beqz    t2, 14f
+    slli    t5, t0, 2
+    add     a0, a0, t5
+14:
+    andi    t2, t1, 8
+    beqz    t2, 15f
+    slli    t5, t0, 3
+    add     a0, a0, t5
+15:
+    slli    t0, t0, 4
+    srli    t1, t1, 4
     bnez    t1, 11b
 2:
     srai    a0, a0, 12
@@ -172,13 +199,23 @@ quiz_net:                       # a0 = sine of u in Q4.12, u = a0, tables at a1 
     beqz    t2, 32f
     add     a0, a0, t0
 32:
-    slli    t0, t0, 1
     andi    t2, t3, 2
     beqz    t2, 33f
-    add     a0, a0, t0
+    slli    t5, t0, 1
+    add     a0, a0, t5
 33:
-    slli    t0, t0, 1
-    srli    t3, t3, 2
+    andi    t2, t3, 4
+    beqz    t2, 34f
+    slli    t5, t0, 2
+    add     a0, a0, t5
+34:
+    andi    t2, t3, 8
+    beqz    t2, 35f
+    slli    t5, t0, 3
+    add     a0, a0, t5
+35:
+    slli    t0, t0, 4
+    srli    t3, t3, 4
     bnez    t3, 31b
 3:
     srai    a0, a0, 10
@@ -197,18 +234,28 @@ quiz_net:                       # a0 = sine of u in Q4.12, u = a0, tables at a1 
     beqz    t2, 42f
     add     a0, a0, t0
 42:
-    slli    t0, t0, 1
     andi    t2, t3, 2
+    beqz    t2, 43f
+    slli    t5, t0, 1
+    add     a0, a0, t5
+43:
+    andi    t2, t3, 4
     beqz    t2, 44f
-    add     a0, a0, t0
+    slli    t5, t0, 2
+    add     a0, a0, t5
 44:
-    slli    t0, t0, 1
-    srli    t3, t3, 2
+    andi    t2, t3, 8
+    beqz    t2, 45f
+    slli    t5, t0, 3
+    add     a0, a0, t5
+45:
+    slli    t0, t0, 4
+    srli    t3, t3, 4
     bnez    t3, 41b
 4:
-    bgez    t4, 43f
+    bgez    t4, 46f
     neg     a0, a0
-43:
+46:
     add     s2, s2, a0          # acc += V[j] * act
 
     addi    s1, s1, 2

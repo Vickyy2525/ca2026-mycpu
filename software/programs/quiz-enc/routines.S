@@ -45,48 +45,41 @@ quiz_mk_s:                      # a0 = funct3, a1 = rs1, a2 = rs2, a3 = imm
     .globl quiz_mk_b
     .type quiz_mk_b, @function
 quiz_mk_b:                      # a0 = funct3, a1 = rs1, a2 = rs2, a3 = off
-    slli    a0, a0, 12
-    ori     a0, a0, 0x63
-    slli    a1, a1, 15
-    slli    a2, a2, 20
+    slli    a0, a0, 12          # funct3 -> w[14:12]
+    slli    a1, a1, 15          # rs1 -> w[19:15]
+    andi    t1, a3, 0x7e0       # off[10:5] in [10:5]
+    srli    t2, a3, 11          # t2[0] = off[11], t2[1] = off[12]
+    ori     a0, a0, 0x63        # opcode
+    andi    t0, a3, 0x1e        # off[4:1] in [4:1]
+    or      a2, a2, t1          # {off[10:5], rs2}
+    andi    t3, t2, 1           # off[11]
+    srli    t2, t2, 1           # off[12] at bit 0
     or      a0, a0, a1
+    slli    a2, a2, 20          # -> w[30:20]
+    or      t0, t0, t3          # {off[4:1], off[11]}
+    slli    t2, t2, 31          # -> w[31]
     or      a0, a0, a2
-    andi    t0, a3, 0x1e        # off[4:1] -> w[11:8]
-    slli    t0, t0, 7
-    slli    t1, a3, 21          # off[10:5] -> w[30:25]
-    srli    t1, t1, 26
-    slli    t1, t1, 25
-    or      t0, t0, t1
-    slli    t2, a3, 20          # off[11] -> w[7]
-    srli    t2, t2, 31
-    slli    t2, t2, 7
-    srli    t3, a3, 12          # off[12] -> w[31]
-    slli    t3, t3, 31
-    or      t2, t2, t3
-    or      a0, a0, t0
+    slli    t0, t0, 7           # -> w[11:7]
     or      a0, a0, t2
+    or      a0, a0, t0
     ret
     .size quiz_mk_b, .-quiz_mk_b
 
     .globl quiz_mk_j
     .type quiz_mk_j, @function
 quiz_mk_j:                      # a0 = rd, a1 = off
-    slli    a0, a0, 7
-    ori     a0, a0, 0x6f
-    lui     t0, 0xff            # 0x000ff000
-    and     t0, a1, t0          # w[19:12] = off[19:12]
+    lui     t0, 0x800ff         # 0x800ff000: w[31] (off[20] = sign) and w[19:12]
+    slli    a0, a0, 7           # rd -> w[11:7]
+    srli    t1, a1, 11          # off[11] at bit 0
+    andi    t2, a1, 0x7fe       # off[10:1]
+    and     t0, a1, t0          # off[20] << 31 | off[19:12]
+    ori     a0, a0, 0x6f        # opcode
+    andi    t1, t1, 1           # off[11]
+    slli    t2, t2, 20          # off[10:1] -> w[30:21]
     or      a0, a0, t0
-    srli    t1, a1, 11
-    andi    t1, t1, 1
-    slli    t1, t1, 20          # w[20] = off[11]
-    or      a0, a0, t1
-    slli    t2, a1, 21
-    srli    t2, t2, 22
-    slli    t2, t2, 21          # w[30:21] = off[10:1]
+    slli    t1, t1, 20          # off[11] -> w[20]
     or      a0, a0, t2
-    srli    t3, a1, 20
-    slli    t3, t3, 31          # w[31] = off[20]
-    or      a0, a0, t3
+    or      a0, a0, t1
     ret
     .size quiz_mk_j, .-quiz_mk_j
 
