@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "N26140820",
+ "email": "vickyyyyy2525@gmail.com",
+ "head": "56e97e35ba1f08c4fed0a43dba3b739ccc510e08",
+ "base": "5129255a4249dc57f9aa00e3d0e4d10836bc7aa4",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "44158303b44ed3530fdf110b796ab7a87a254468a897c4f317ee49304d22e23c",
+ "questions": [
+  {
+   "file": "software/programs/quiz-sine/routines.S",
+   "line": 130,
+   "exercise": null,
+   "quote": "    bgeu    t0, t1, 30f",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "This unsigned branch compares t0 (copied from t4) against t1 and jumps to label 30 to skip swapping through t2 whenever t1 is already smaller. Without it, execution always runs the swap: calls where t0 < t1 save 1 cycle by dropping the untaken branch, whereas calls where t0 >= t1 cost extra cycles from executing three unnecessary mv moves and driving the loop with larger t1."
+  },
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 15,
+   "exercise": null,
+   "quote": "quiz_mulu:                      # a0 = a * b mod 2^32 (4x unrolled, skip slli on 0)",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "This line is the function entry label (paired with .globl quiz_mulu) rather than an executable machine instruction, so the assembler records it as the entry address for C callers in main.c. It costs zero cycles at runtime, and removing it would not change cycle count at all; instead, linking would fail with an undefined reference to quiz_mulu."
+  }
+ ],
+ "answered_at": "2026-12-18T19:18:51+0800"
+}
