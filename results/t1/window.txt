@@ -1,0 +1,5 @@
+emin_w -6
+emax_w -4
+emin_a -11
+emax_a -8
+max_sum_abs_terms 1.1957508632913232

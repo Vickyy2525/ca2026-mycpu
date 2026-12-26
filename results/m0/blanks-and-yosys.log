@@ -1,0 +1,10 @@
+=== remaining Scala ? blanks ===
+unfilled ? count: 0
+=== yosys locations ===
+/Users/chi/.local/opt:
+total 0
+drwxr-xr-x@ 3 chi  staff   96 Dec 15 03:23 .
+drwxr-xr-x@ 7 chi  staff  224 Dec 15 03:23 ..
+drwxr-xr-x@ 7 chi  staff  224 Oct 31 17:39 mise
+=== brew list yosys ===
+yosys not installed via brew

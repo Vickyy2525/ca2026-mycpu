@@ -1,0 +1,6 @@
+-rw-r--r--@ 1 chi  staff  248302272 Dec 27 00:18 models/Bonsai-1.7B-Q1_0.gguf
+3d7c6c90dd98717a203adb22d5eacd2581850e40aa5327e144b97766cae5f7e3  models/Bonsai-1.7B-Q1_0.gguf
+expected 3d7c6c90dd98717a203adb22d5eacd2581850e40aa5327e144b97766cae5f7e3
+size=248302272 expected=248302272 match=True
+sha256_match=True
+got=3d7c6c90dd98717a203adb22d5eacd2581850e40aa5327e144b97766cae5f7e3

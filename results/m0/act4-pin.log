@@ -1,0 +1,54 @@
+=== riscv-arch-test HEAD ===
+70907fc6710829794739d48ae7a8be861360263f
+=== status ===
+?? tests/priv/ExceptionsVx/
+=== untracked tree ===
+total 16992
+drwxr-xr-x@ 45 chi  staff    1440 Dec 27 00:00 .
+drwxr-xr-x@ 68 chi  staff    2176 Dec 27 00:00 ..
+-rw-r--r--@  1 chi  staff  190801 Dec 27 00:00 ExceptionsVx-00.S
+-rw-r--r--@  1 chi  staff  190565 Dec 27 00:00 ExceptionsVx-01.S
+-rw-r--r--@  1 chi  staff  193739 Dec 27 00:00 ExceptionsVx-02.S
+-rw-r--r--@  1 chi  staff  187912 Dec 27 00:00 ExceptionsVx-03.S
+-rw-r--r--@  1 chi  staff  196607 Dec 27 00:00 ExceptionsVx-04.S
+-rw-r--r--@  1 chi  staff  223470 Dec 27 00:00 ExceptionsVx-05.S
+-rw-r--r--@  1 chi  staff  276205 Dec 27 00:00 ExceptionsVx-06.S
+-rw-r--r--@  1 chi  staff  278999 Dec 27 00:00 ExceptionsVx-07.S
+-rw-r--r--@  1 chi  staff  193952 Dec 27 00:00 ExceptionsVx-08.S
+-rw-r--r--@  1 chi  staff  185952 Dec 27 00:00 ExceptionsVx-09.S
+-rw-r--r--@  1 chi  staff  189084 Dec 27 00:00 ExceptionsVx-10.S
+-rw-r--r--@  1 chi  staff  190039 Dec 27 00:00 ExceptionsVx-11.S
+-rw-r--r--@  1 chi  staff  206937 Dec 27 00:00 ExceptionsVx-12.S
+-rw-r--r--@  1 chi  staff  265317 Dec 27 00:00 ExceptionsVx-13.S
+-rw-r--r--@  1 chi  staff  271254 Dec 27 00:00 ExceptionsVx-14.S
+-rw-r--r--@  1 chi  staff  280219 Dec 27 00:00 ExceptionsVx-15.S
+-rw-r--r--@  1 chi  staff  261065 Dec 27 00:00 ExceptionsVx-16.S
+-rw-r--r--@  1 chi  staff  200179 Dec 27 00:00 ExceptionsVx-17.S
+-rw-r--r--@  1 chi  staff  195849 Dec 27 00:00 ExceptionsVx-18.S
+-rw-r--r--@  1 chi  staff  188448 Dec 27 00:00 ExceptionsVx-19.S
+-rw-r--r--@  1 chi  staff  196824 Dec 27 00:00 ExceptionsVx-20.S
+-rw-r--r--@  1 chi  staff  191544 Dec 27 00:00 ExceptionsVx-21.S
+-rw-r--r--@  1 chi  staff  197561 Dec 27 00:00 ExceptionsVx-22.S
+-rw-r--r--@  1 chi  staff  187221 Dec 27 00:00 ExceptionsVx-23.S
+-rw-r--r--@  1 chi  staff  194922 Dec 27 00:00 ExceptionsVx-24.S
+-rw-r--r--@  1 chi  staff  196288 Dec 27 00:00 ExceptionsVx-25.S
+-rw-r--r--@  1 chi  staff  200542 Dec 27 00:00 ExceptionsVx-26.S
+-rw-r--r--@  1 chi  staff  203418 Dec 27 00:00 ExceptionsVx-27.S
+-rw-r--r--@  1 chi  staff  222118 Dec 27 00:00 ExceptionsVx-28.S
+-rw-r--r--@  1 chi  staff  201338 Dec 27 00:00 ExceptionsVx-29.S
+-rw-r--r--@  1 chi  staff  191598 Dec 27 00:00 ExceptionsVx-30.S
+-rw-r--r--@  1 chi  staff  206745 Dec 27 00:00 ExceptionsVx-31.S
+-rw-r--r--@  1 chi  staff  189264 Dec 27 00:00 ExceptionsVx-32.S
+-rw-r--r--@  1 chi  staff  185435 Dec 27 00:00 ExceptionsVx-33.S
+-rw-r--r--@  1 chi  staff  126687 Dec 27 00:00 ExceptionsVx-34.S
+-rw-r--r--@  1 chi  staff  135180 Dec 27 00:00 ExceptionsVx-35.S
+-rw-r--r--@  1 chi  staff  282497 Dec 27 00:00 ExceptionsVx-36.S
+-rw-r--r--@  1 chi  staff  221757 Dec 27 00:00 ExceptionsVx-37.S
+-rw-r--r--@  1 chi  staff  101530 Dec 27 00:00 ExceptionsVx-38.S
+-rw-r--r--@  1 chi  staff  138010 Dec 27 00:00 ExceptionsVx-39.S
+-rw-r--r--@  1 chi  staff  197656 Dec 27 00:00 ExceptionsVx-40.S
+-rw-r--r--@  1 chi  staff  182332 Dec 27 00:00 ExceptionsVx-41.S
+-rw-r--r--@  1 chi  staff   96485 Dec 27 00:00 ExceptionsVx-42.S
+=== gitignore? ===
+=== log ===
+70907fc Sdtrig: use the delegated epc in exec_adr_size_case (#2984)

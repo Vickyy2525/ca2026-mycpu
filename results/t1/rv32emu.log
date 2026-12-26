@@ -1,0 +1,2 @@
+fetch-repo: warning: externals/rv32emu is at the pin but has local changes to tracked files
+  OK      externals/rv32emu/build/rv32emu

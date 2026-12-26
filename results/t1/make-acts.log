@@ -1,0 +1,12 @@
+n_vocab 151669
+seed 0 tokens 300
+first token id 129013
+acts.bin 544 B
+acts_all.bin 163200 B
+acts_f32_all.bin 614400 B
+window.txt:
+emin_w -6
+emax_w -4
+emin_a -11
+emax_a -8
+max_sum_abs_terms 1.1957508632913232

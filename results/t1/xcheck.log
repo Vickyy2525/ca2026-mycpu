@@ -1,0 +1,11 @@
+fetch-repo: warning: externals/rv32emu is at the pin but has local changes to tracked files
+  OK      externals/rv32emu/build/rv32emu
+PASS T5/Forward rv32im_zicsr dhrystone: instret 243020 = 243020 (rv32emu)
+PASS T5/Forward rv32im_zicsr duremark: instret 921133 = 921133 (rv32emu)
+PASS T5/Forward rv32im_zicsr qrcode-L: instret 630122 = 630122 (rv32emu)
+PASS T5/Forward rv32im_zicsr qrcode-M: instret 637716 = 637716 (rv32emu)
+PASS T5/Forward rv32im_zicsr qrcode-Q: instret 825486 = 825486 (rv32emu)
+PASS T5/Forward rv32im_zicsr qrcode-H: instret 1023198 = 1023198 (rv32emu)
+PASS T5/Forward rv32im_zicsr bonsai_naive: instret 2179160 = 2179160 (rv32emu)
+PASS T5/Forward rv32im_zicsr bonsai_opt: instret 2329497 = 2329497 (rv32emu)
+bench-xcheck: PASS (8 counts equal to rv32emu's on 1 models, 1 builds, the same measured code in each)

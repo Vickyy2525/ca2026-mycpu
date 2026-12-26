@@ -1,0 +1,9 @@
+LSB 40
+emin_w -6
+emin_a -11
+emin_w + emin_a - 20 = -37
+-LSB = -40
+emin_w + emin_a - 20 >= -LSB: PASS
+2^(63-LSB) = 8388608
+max_sum_abs_terms 1.1957508632913232
+2^(63-LSB) > max_sum_abs_terms: PASS

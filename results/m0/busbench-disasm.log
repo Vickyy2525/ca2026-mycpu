@@ -1,0 +1,11 @@
+lw_once.isra.0: lw count in function = 16 (loop body must hold 16)
+lwsw_once: lw count in function = 16 (loop body must hold 16)
+lwsw_once: sw count in function = 16 (loop body must hold 16)
+sw_once: sw count in function = 16 (loop body must hold 16)
+lw_once loop body lw: 16
+lw_once loop body sw: 0
+lwsw_once loop body lw: 16
+lwsw_once loop body sw: 16
+sw_once loop body sw: 16
+sw_once loop body lw: 0
+PASS: each timed loop body holds 16 accesses of its kind

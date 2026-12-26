@@ -1,0 +1,162 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'
+  OK      chisel-bootcamp notebooks: 29 notebooks, no blank cell
+  OK      no Module 5 answer is a copy of the bootcamp's solutions (4 judged, 3 too short to judge)
+  TEST    /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/chisel-bootcamp/riscv (13 specs)
+[info] welcome to sbt 1.13.1 (Homebrew Java 17.0.16)
+[info] loading project definition from /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/chisel-bootcamp/riscv/project
+[info] loading settings for project riscv from build.sbt...
+[info] set current project to riscv (in build file:/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/chisel-bootcamp/riscv/)
+[info] compiling 32 Scala sources to /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/chisel-bootcamp/riscv/target/scala-2.13/classes ...
+[info] done compiling
+[info] compiling 15 Scala sources to /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/chisel-bootcamp/riscv/target/scala-2.13/test-classes ...
+[info] done compiling
+[info] AluSpec:
+[info] Alu
+[info] - should match the Scala model for every operation
+[info] DecoderSpec:
+[info] DecodeRows.table
+[info] - should give every RV32I instruction the row its opcode implies
+[info] Decoder
+[info] - should decode every RV32I instruction as its row says, and flag other words as illegal
+[info] ImmGenRegFileSpec:
+[info] ImmGen
+[info] - should extract the immediate of every format like Rv32i.decode
+[info] RegFile
+[info] - should read two registers, write one at the clock edge, and keep x0 at 0
+[info] MemorySpec:
+[info] Ram
+[info] - should return the word written through its load port, and change only the bytes a store selects
+[info] Delay
+[info] - should pass a request on after its latency, and take it with the answer
+[info] IsaSpec:
+[info] Instructions.all
+[info] - should list the 40 RV32I instructions once each
+[info] - should have 32-bit patterns whose opcode is a major opcode of Opcode
+[info] - should not contain two patterns that match the same instruction word
+[info] - should decode known encodings
+[info] Opcode.safe
+[info] - should recognise the major opcodes in hardware
+[info] IsaSimSpec:
+[info] IsaSim
+[info] - should run the committed programs
+[info] - should compute like RV32I
+[info] - should compare, subtract and shift negative numbers like RV32I
+[info] - should load and store bytes, halves and words, little-endian
+[info] - should jump and link, and report each retired instruction
+[info] - should halt on ebreak, illegal instructions, misalignment and bad addresses, changing nothing
+[info] - should not halt on a branch that is not taken, odd jalr offsets, or the top word of the RAM
+[info] - should wrap the pc at 2^32
+[info] - should keep only the bytes a load reads from a device
+[info] - should reject a RAM that is not whole words inside the 32-bit address space
+[info] RandomProgram
+[info] - should make programs that assemble, halt with ECALL, and repeat for a seed
+[info] AsmSpec:
+[info] Rv32i.encodings
+[info] - should have the 40 instructions of Instructions.all
+[info] Every RV32I instruction
+[info] - should round-trip through the assembler, the BitPats and the decoder
+[info] Rv32i.decode
+[info] - should reject words that are not RV32I
+[info] Rv32i.encode
+[info] - should reject fields out of range
+[info] Asm
+[info] - should assemble instructions like GNU as
+[info] - should assemble directives, sections and pseudo-instructions like GNU as
+[info] - should read riscv-tests' syntax like GNU as: ; separators, GNU operator precedence, .rept, .fill
+[info] - should shift and fill like GNU as
+[info] - should take a label before .rept and .endr
+[info] - should leave an empty .data out of the image, whatever its alignment
+[info] - should read octal numbers and pad after data in .text like GNU as
+[info] - should pad .text with nops
+[info] - should align .data and .bss to their largest .align
+[info] - should read octal and hex escapes like GNU as
+[info] - should take a .equ defined below as it took it in the first pass
+[info] - should assemble each program of programs/src into its committed programs/hex image
+[info] - should report what it cannot assemble, with the line
+[info] Rv32i.disassemble
+[info] - should give text that assembles back into the same word
+[info] SingleCycleSpec:
+[info] BranchUnit
+[info] - should decide branches like the golden model
+[info] LoadExtend
+[info] - should take bytes and half-words out of the word like the golden model
+[info] SingleCycleCore
+[info] - should retire directed programs, every halt, and the committed programs like the golden model
+[info] - should retire random programs like the golden model
+[info] ComplianceSpec:
+[info] The rv32ui tests
+[info] - should be there
+[info] - should pass on the golden model
+[info] - should pass on the single-cycle core, retiring like the golden model
+[info] RegressSpec:
+[info] The regression programs
+[info] - should be there
+[info] - should retire byte-lanes on the single-cycle core as on the golden model
+[info] PipelinedSpec:
+[info] PipelineFlush
+[info] - should flush the wrong path after a jump, and everything younger after a halt
+[info] PipelinedCore
+[info] - should retire padded programs like the golden model
+[info] - should let no younger instruction take effect after a jump or a halt
+[info] - should need the padding: without it, an instruction reads a register before it is written
+  65 instructions:   91 cycles (CPI 1.40), padded 5.6:  197
+ 150 instructions:  228 cycles (CPI 1.52), padded 5.6:  470
+[info] ForwardingSpec:
+[info] Forward
+[info] - should take the newest result for the register, and never one for x0
+[info] ForwardingCore
+[info] - should resolve every hazard without nops, like the golden model
+[info] - should run the committed, regression and random programs unpadded
+[info] - should pass the rv32ui tests
+[info] - should wait for a data memory that answers late
+[info] - should take fewer cycles than the nop-padded pipeline of 5.6
+[info] SocSpec:
+[info] UartTx
+[info] - should send each byte as a start bit, 8 data bits (LSB first) and a stop bit
+[info] SocSystem
+[info] - should print Hello, world through the UART
+[info] - should run programs through the bus as the golden model does
+[info] - should answer an address that no device holds with an error, and read the UART's status
+[info] Run completed in 7 minutes, 46 seconds.
+[info] Total number of tests run: 64
+[info] Suites: completed 13, aborted 0
+[info] Tests: succeeded 64, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 491 s (0:08:11.0), completed 2026年12月27日 上午12:29:11
+  OK      chisel-bootcamp Module 5 is complete
+  TOPGEN   soc/runMain mycpu.soc.Emit /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 syncRead=1 ramWait=0 bootRom=/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/boot/boot.bin
+  VERILATE /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/Vsim
+make[1]: Entering directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/obj'
+c++  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -Os  -c -o elf.o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim/elf.cpp
+c++  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -Os  -c -o main.o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim/main.cpp
+c++  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -Os  -c -o obs.o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim/obs.cpp
+c++  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -Os  -c -o phone.o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim/phone.cpp
+c++  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -Os  -c -o uart.o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim/uart.cpp
+c++  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -Os  -c -o vga.o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim/vga.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -c -o verilated.o /opt/homebrew/Cellar/verilator/5.054/share/verilator/include/verilated.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -c -o verilated_fst_c.o /opt/homebrew/Cellar/verilator/5.054/share/verilator/include/verilated_fst_c.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -c -o verilated_threads.o /opt/homebrew/Cellar/verilator/5.054/share/verilator/include/verilated_threads.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -c -x c++-header Vsim__pch.h -o Vsim__pch.h.fast.gch
+c++   -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -c -x c++-header Vsim__pch.h -o Vsim__pch.h.slow.gch
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -include-pch Vsim__pch.h.fast.gch -c Vsim.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -include-pch Vsim__pch.h.fast.gch -c Vsim___024root__0.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -include-pch Vsim__pch.h.fast.gch -c Vsim___024root__1.cpp
+c++ -Os  -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -include-pch Vsim__pch.h.fast.gch -c Vsim__Trace__0.cpp
+c++   -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -include-pch Vsim__pch.h.slow.gch -c Vsim__ConstPool__0__Slow.cpp
+c++   -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -include-pch Vsim__pch.h.slow.gch -c Vsim___024root__Slow.cpp
+c++   -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -include-pch Vsim__pch.h.slow.gch -c Vsim___024root__0__Slow.cpp
+c++   -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -include-pch Vsim__pch.h.slow.gch -c Vsim__Syms__Slow.cpp
+c++   -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -include-pch Vsim__pch.h.slow.gch -c Vsim__Trace__0__Slow.cpp
+c++   -I.  -MMD -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include -I/opt/homebrew/Cellar/verilator/5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fbracket-depth=4096 -fcf-protection=none -Xclang -fno-pch-timestamp -Qunused-arguments -Wno-bool-operation -Wno-c++11-narrowing -Wno-constant-logical-operand -Wno-int-in-bool-context -Wno-non-pod-varargs -Wno-parentheses-equality -Wno-shadow -Wno-sign-compare -Wno-tautological-bitwise-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vsim.h>"   -std=c++17 -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim  -std=gnu++17 -include-pch Vsim__pch.h.slow.gch -c Vsim__TraceDecls__0__Slow.cpp
+c++  -Wl,-U,__Z15vl_time_stamp64v,-U,__Z13sc_time_stampv,-U,_vlog_startup_routines   elf.o main.o obs.o phone.o uart.o vga.o verilated.o verilated_fst_c.o verilated_threads.o Vsim__ALL.a   -lz  -pthread -lpthread -llz4 -lz   -o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/Vsim
+ld: warning: ignoring duplicate libraries: '-lz'
+ld: library 'lz4' not found
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+make[1]: *** [Vsim.mk:92: /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/Vsim] Error 1
+rm Vsim__ALL.verilator_deplist.tmp
+make[1]: Leaving directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/obj'
+%Error: 'make -C /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/obj -f Vsim.mk -j 8' exited with 2
+        ... See the manual at https://verilator.org/verilator_doc.html?v=5.054 for more assistance.
+%Error: Command Failed /opt/homebrew/Cellar/verilator/5.054/bin/verilator_bin --cc --exe --build --assert -O3 --x-assign fast --x-initial fast --trace-fst --top-module SimTop --prefix Vsim -CFLAGS -std=c++17 -j 0 -CFLAGS -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen -CFLAGS -I/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim --Mdir /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/obj -o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/Vsim /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen/SimTop.sv /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim/main.cpp /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim/elf.cpp /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim/obs.cpp /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim/uart.cpp /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim/vga.cpp /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/sim/phone.cpp
+make: *** [../sim/task.mk:163: /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/Vsim] Error 1
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'

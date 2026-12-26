@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import pdfminer; print("pdfminer", pdfminer.__version__)
+    ^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'pdfminer'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from pypdf import PdfReader
+ModuleNotFoundError: No module named 'pypdf'
+/opt/homebrew/bin/python3
+external/.venv/bin/python

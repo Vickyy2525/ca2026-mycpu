@@ -1,0 +1,3 @@
+PASS fork 10000
+PASS ref 10000
+PASS opt 10000

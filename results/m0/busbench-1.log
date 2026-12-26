@@ -1,0 +1,5 @@
+perf: lw=13600
+perf: lwsw=25630
+perf: sw=13595
+busbench done
+cycles=175767 instret=78613

@@ -1,0 +1,6 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'
+xargs: sysconf(_SC_ARG_MAX) failed
+bootcamp-gate: cannot read /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/chisel-bootcamp/riscv
+make[1]: *** [Makefile:358: bootcamp-gate] Error 1
+make: *** [../sim/task.mk:203: check-bootcamp] Error 2
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'

@@ -1,0 +1,29 @@
+=== udb z3 cache ===
+total 64504
+drwxr-xr-x@ 5 chi  staff       160 Dec 15 20:26 .
+drwxr-xr-x@ 3 chi  staff        96 Dec 15 20:21 ..
+-rw-r--r--@ 1 chi  staff        72 Dec 15 20:21 libz3.checksum
+-rw-r--r--@ 1 chi  staff  33018960 Dec 15 20:21 libz3.so
+lrwxr-xr-x@ 1 chi  staff         8 Dec 15 20:26 libz3.so.4.8 -> libz3.so
+=== file types ===
+/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.checksum: ASCII text
+/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so:       ELF 64-bit LSB shared object, ARM aarch64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=6cf999279b2f8f6bf9e19f2bc4e365d0571cc531, not stripped
+/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so.4.8:   ELF 64-bit LSB shared object, ARM aarch64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=6cf999279b2f8f6bf9e19f2bc4e365d0571cc531, not stripped
+=== brew z3 ===
+Error: No such keg: /opt/homebrew/Cellar/z3
+(eval):1: no matches found: /opt/homebrew/lib/libz3*
+=== other udb caches ===
+/Users/chi/.cache/udb
+/Users/chi/.cache/udb/z3
+/Users/chi/.cache/udb/z3/z3-5.1.0
+/Users/chi/.cache/udb/z3/z3-5.1.0/arm64
+/Users/chi/.cache/udb/must
+/Users/chi/.cache/udb/must/must-17fa9f9
+/Users/chi/.cache/udb/must/must-17fa9f9/arm64
+/Users/chi/.cache/udb/eqntott
+/Users/chi/.cache/udb/eqntott/eqntott-392759e
+/Users/chi/.cache/udb/eqntott/eqntott-392759e/arm64
+/Users/chi/.cache/udb/espresso
+/Users/chi/.cache/udb/espresso/espresso-18f59c7
+/Users/chi/.cache/udb/espresso/espresso-18f59c7/arm64
+=== clone status ===

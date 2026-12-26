@@ -1,0 +1,149 @@
+=== generated dirs in clone ===
+externals/riscv-arch-test/tests/priv/ExceptionsF/
+externals/riscv-arch-test/tests/priv/ExceptionsS/
+externals/riscv-arch-test/tests/priv/ExceptionsSm/
+externals/riscv-arch-test/tests/priv/ExceptionsSv/
+externals/riscv-arch-test/tests/priv/ExceptionsSvSm/
+externals/riscv-arch-test/tests/priv/ExceptionsSvZaamo/
+externals/riscv-arch-test/tests/priv/ExceptionsSvZaamoSm/
+externals/riscv-arch-test/tests/priv/ExceptionsSvZalrsc/
+externals/riscv-arch-test/tests/priv/ExceptionsSvZalrscSm/
+externals/riscv-arch-test/tests/priv/ExceptionsU/
+externals/riscv-arch-test/tests/priv/ExceptionsVx/
+externals/riscv-arch-test/tests/priv/ExceptionsZaamo/
+externals/riscv-arch-test/tests/priv/ExceptionsZalrsc/
+externals/riscv-arch-test/tests/priv/ExceptionsZc/
+externals/riscv-arch-test/tests/priv/ExceptionsZicboS/
+externals/riscv-arch-test/tests/priv/ExceptionsZicboSm/
+externals/riscv-arch-test/tests/priv/ExceptionsZicboU/
+externals/riscv-arch-test/tests/priv/H/
+externals/riscv-arch-test/tests/priv/InterruptsS/
+externals/riscv-arch-test/tests/priv/InterruptsSm/
+externals/riscv-arch-test/tests/priv/PMPF/
+externals/riscv-arch-test/tests/priv/PMPS/
+externals/riscv-arch-test/tests/priv/PMPSm/
+externals/riscv-arch-test/tests/priv/PMPU/
+externals/riscv-arch-test/tests/priv/PMPZaamo/
+externals/riscv-arch-test/tests/priv/PMPZalrsc/
+externals/riscv-arch-test/tests/priv/PMPZca/
+externals/riscv-arch-test/tests/priv/PMPZicbo/
+externals/riscv-arch-test/tests/priv/S/
+externals/riscv-arch-test/tests/priv/SdtrigS/
+externals/riscv-arch-test/tests/priv/SdtrigSm/
+externals/riscv-arch-test/tests/priv/SdtrigU/
+externals/riscv-arch-test/tests/priv/Sm/
+externals/riscv-arch-test/tests/priv/Smmpm/
+externals/riscv-arch-test/tests/priv/Smnpm/
+externals/riscv-arch-test/tests/priv/Smstateen/
+externals/riscv-arch-test/tests/priv/Ssccptr/
+externals/riscv-arch-test/tests/priv/Sscofpmf/
+externals/riscv-arch-test/tests/priv/Sscounterenw/
+externals/riscv-arch-test/tests/priv/Ssnpm/
+externals/riscv-arch-test/tests/priv/Ssstateen/
+externals/riscv-arch-test/tests/priv/Ssstrict/
+externals/riscv-arch-test/tests/priv/Sstc/
+externals/riscv-arch-test/tests/priv/Sstvala/
+externals/riscv-arch-test/tests/priv/Sstvecd/
+externals/riscv-arch-test/tests/priv/Ssu64xl/
+externals/riscv-arch-test/tests/priv/Sv/
+externals/riscv-arch-test/tests/priv/SvPMP/
+externals/riscv-arch-test/tests/priv/SvPMPZicbo/
+externals/riscv-arch-test/tests/priv/SvSm/
+externals/riscv-arch-test/tests/priv/SvZicbo/
+externals/riscv-arch-test/tests/priv/Svade/
+externals/riscv-arch-test/tests/priv/Svadu/
+externals/riscv-arch-test/tests/priv/SvaduPMP/
+externals/riscv-arch-test/tests/priv/Svbare/
+externals/riscv-arch-test/tests/priv/Svinval/
+externals/riscv-arch-test/tests/priv/Svnapot/
+externals/riscv-arch-test/tests/priv/Svpbmt/
+externals/riscv-arch-test/tests/priv/U/
+externals/riscv-arch-test/tests/priv/Za64rs/
+externals/riscv-arch-test/tests/priv/Zama16b/
+externals/riscv-arch-test/tests/priv/Zawrs/
+externals/riscv-arch-test/tests/priv/Zic64b/
+externals/riscv-arch-test/tests/priv/Zicfilp/
+externals/riscv-arch-test/tests/priv/ZicsrF/
+externals/riscv-arch-test/tests/priv/Zkr/
+=== git check-ignore samples ===
+=== status ignored? ===
+?? tests/priv/ExceptionsVx/
+!! .venv/
+!! framework/src/act/__pycache__/
+!! generators/coverage/src/covergroupgen/__pycache__/
+!! generators/testgen/scripts/__pycache__/
+!! generators/testgen/src/testgen/__pycache__/
+!! generators/testgen/src/testgen/asm/__pycache__/
+!! generators/testgen/src/testgen/coverpoints/__pycache__/
+!! generators/testgen/src/testgen/coverpoints/special/__pycache__/
+!! generators/testgen/src/testgen/coverpoints/vector/__pycache__/
+!! generators/testgen/src/testgen/data/__pycache__/
+!! generators/testgen/src/testgen/formatters/__pycache__/
+!! generators/testgen/src/testgen/formatters/types/__pycache__/
+!! generators/testgen/src/testgen/generate/__pycache__/
+!! generators/testgen/src/testgen/instructions/__pycache__/
+!! generators/testgen/src/testgen/io/__pycache__/
+!! generators/testgen/src/testgen/priv/__pycache__/
+!! generators/testgen/src/testgen/priv/extensions/__pycache__/
+!! generators/testgen/src/testgen/priv/extensions/pmp/__pycache__/
+!! generators/testgen/src/testgen/priv/extensions/sv/__pycache__/
+!! tests/priv/ExceptionsF/
+!! tests/priv/ExceptionsS/
+!! tests/priv/ExceptionsSm/
+!! tests/priv/ExceptionsU/
+!! tests/priv/ExceptionsZaamo/
+!! tests/priv/ExceptionsZalrsc/
+!! tests/priv/ExceptionsZc/
+!! tests/priv/ExceptionsZicboS/
+!! tests/priv/ExceptionsZicboSm/
+!! tests/priv/ExceptionsZicboU/
+!! tests/priv/H/
+!! tests/priv/InterruptsS/
+!! tests/priv/InterruptsSm/
+!! tests/priv/S/
+!! tests/priv/SdtrigS/
+!! tests/priv/SdtrigSm/
+!! tests/priv/SdtrigU/
+!! tests/priv/Sm/
+!! tests/priv/Smmpm/
+!! tests/priv/Smnpm/
+!! tests/priv/Smstateen/
+!! tests/priv/Ssccptr/
+!! tests/priv/Sscofpmf/
+!! tests/priv/Sscounterenw/
+!! tests/priv/Ssnpm/
+!! tests/priv/Ssstateen/
+!! tests/priv/Ssstrict/
+!! tests/priv/Sstc/
+!! tests/priv/Sstvala/
+!! tests/priv/Sstvecd/
+!! tests/priv/Ssu64xl/
+!! tests/priv/U/
+!! tests/priv/Za64rs/
+!! tests/priv/Zama16b/
+!! tests/priv/Zawrs/
+!! tests/priv/Zic64b/
+!! tests/priv/Zicfilp/
+!! tests/priv/ZicsrF/
+!! tests/priv/Zkr/
+!! tests/rv32i/Vf16/
+!! tests/rv32i/Vf32/
+!! tests/rv32i/Vf64/
+!! tests/rv32i/Vf8/
+!! tests/rv32i/Vls16/
+!! tests/rv32i/Vls32/
+!! tests/rv32i/Vls64/
+!! tests/rv32i/Vls8/
+!! tests/rv32i/Vx16/
+!! tests/rv32i/Vx32/
+!! tests/rv32i/Vx64/
+!! tests/rv32i/Vx8/
+!! tests/rv32i/Zvbb16/
+!! tests/rv32i/Zvbb32/
+!! tests/rv32i/Zvbb64/
+!! tests/rv32i/Zvbb8/
+!! tests/rv32i/Zvbc64/
+!! tests/rv32i/Zvfbfmin/
+!! tests/rv32i/Zvfbfwma/
+!! tests/rv32i/Zvfhmin/
+!! tests/rv32i/Zvkb16/

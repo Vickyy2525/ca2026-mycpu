@@ -1,0 +1,12 @@
+=== cache after host Mach-O install ===
+total 81304
+-rw-r--r--@ 1 chi  staff        72 Dec 15 20:21 libz3.checksum
+-r--r--r--@ 1 chi  admin  20808192 Dec 27 00:47 libz3.dylib
+-r--r--r--@ 1 chi  admin  20808192 Dec 27 00:47 libz3.so
+lrwxr-xr-x@ 1 chi  staff         8 Dec 27 00:47 libz3.so.4.8 -> libz3.so
+drwxr-xr-x@ 4 chi  staff       128 Dec 27 00:47 linux-elf-backup
+/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so:     Mach-O 64-bit dynamically linked shared library arm64
+/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so.4.8: Mach-O 64-bit dynamically linked shared library arm64
+/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.dylib:  Mach-O 64-bit dynamically linked shared library arm64
+=== ruby load probe ===
+udb loaded

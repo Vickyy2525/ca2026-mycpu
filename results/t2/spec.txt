@@ -1,0 +1,5 @@
+negate 100000
+mask 100000
+corners 10
+mismatches 0
+mutant bonsai-lane31 killed

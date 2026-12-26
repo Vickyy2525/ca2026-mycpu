@@ -1,0 +1,62 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'
+PASS add (exit 0,        1 lines, cycles=1466 instret=580)
+PASS lw (exit 0,        1 lines, cycles=904 instret=365)
+PASS beq (exit 0,        1 lines, cycles=527 instret=221)
+PASS fibonacci (exit 0,        6 lines, cycles=3987500 instret=2552650)
+PASS quicksort (exit 0,        2 lines, cycles=42871 instret=25616)
+PASS sb (exit 0,       11 lines, cycles=23681 instret=10047)
+PASS strings (exit 0,        9 lines, cycles=21200 instret=8580)
+PASS muldiv (exit 0,       31 lines, cycles=252247 instret=92364)
+PASS jit (exit 42,        1 lines, cycles=1728 instret=802)
+PASS qrcode (exit 0,      132 lines, cycles=5920339 instret=3217141)
+PASS dhrystone (exit 0,       17 lines, cycles=546127 instret=273310)
+PASS duremark (exit 0,        7 lines, cycles=1781611 instret=941354)
+PASS ecall (exit 0,        8 lines, cycles=9498 instret=4752)
+PASS irqtrap (exit 0,        4 lines, cycles=49478 instret=31557)
+FAIL q1-irqdiv: console output differs from programs/q1-irqdiv/expected.txt
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.4DCllosrqf/want	2026-12-27 01:58:20
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.4DCllosrqf/got	2026-12-27 01:58:20
+@@ -2,6 +2,6 @@
+ ticks: 6
+ wfi: 2 more ticks, woken at least twice
+ mie: 00000000, mip.MTIP: 1, bad causes: 0
+-hpm: mcycle 144548 minstret 37488
+-hpm: e1 103102 e2 3896 e3 8 e4 0 e5 0 e6 0 e7 0 e8 3958
+-hpm: cycles-instret 107060 partition 107060
++hpm: mcycle 158442 minstret 37488
++hpm: e1 103107 e2 3896 e3 8 e4 325 e5 7840 e6 3912 e7 1797 e8 3973
++hpm: cycles-instret 120954 partition 120954
+PASS hazards (exit 0,        1 lines, cycles=908 instret=511)
+PASS perf (exit 0,        4 lines, cycles=30577 instret=13007)
+FAIL q3-hpm: console output differs from programs/q3-hpm/expected.txt
+--- /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.4DCllosrqf/want	2026-12-27 01:58:21
++++ /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/tmp.4DCllosrqf/got	2026-12-27 01:58:21
+@@ -1,9 +1,9 @@
+ A: work 00000181
+-A: mcycle 1372 minstret 284
+-A: e1 1088 e2 47 e3 0 e4 0 e5 0 e6 0 e7 0 e8 0
+-A: cycles-instret 1088 partition 1088 OK
++A: mcycle 1518 minstret 284
++A: e1 1088 e2 47 e3 0 e4 0 e5 94 e6 47 e7 1 e8 4
++A: cycles-instret 1234 partition 1234 OK
+ B: work 00000181
+-B: mcycle 1378 minstret 290
+-B: e1 1088 e2 47 e3 0 e4 0 e5 0 e6 0 e7 0 e8 0
+-B: cycles-instret 1088 partition 1088 OK
+-delta B-A: mcycle 6 minstret 6 e1 0 e2 0
++B: mcycle 1530 minstret 290
++B: e1 1088 e2 47 e3 0 e4 1 e5 94 e6 47 e7 6 e8 4
++B: cycles-instret 1240 partition 1240 OK
++delta B-A: mcycle 12 minstret 6 e1 0 e2 0
+FAIL q2-lnnu: missing programs/q2-lnnu/expected.txt
+FAIL q3-mcycle: missing programs/q3-mcycle/expected.txt
+FAIL q3-putc: missing programs/q3-putc/expected.txt
+PASS bonsai_naive (exit 0,      257 lines, cycles=3687656 instret=2384437)
+PASS bonsai_opt (exit 0,      257 lines, cycles=3864191 instret=2534774)
+PASS quiz-arith (exit 0,        7 lines, cycles=6525928 instret=3444678)
+PASS quiz-sine (exit 0,        5 lines, cycles=8620313 instret=4677381)
+PASS quiz-nn (exit 0,        7 lines, cycles=6671839 instret=3825696)
+PASS quiz-enc (exit 0,       11 lines, cycles=7578385 instret=4415230)
+FAIL: ran 24 of 27 runnable programs
+make: *** [../sim/task.mk:261: test-programs] Error 1
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'

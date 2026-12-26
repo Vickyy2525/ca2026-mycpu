@@ -1,0 +1,25 @@
+=== brew --prefix lz4 ===
+/opt/homebrew/opt/lz4
+=== opt/lz4 ===
+lrwxr-xr-x@ 1 chi  admin   20 Nov 12 00:16 /opt/homebrew/opt/lz4 -> ../Cellar/lz4/1.11.1
+drwxr-xr-x@ 8 chi  admin  256 Nov 12 00:16 /opt/homebrew/opt/lz4/lib
+=== /opt/homebrew/lib/liblz4* ===
+lrwxr-xr-x@ 1 chi  admin  33 Nov 12 00:16 /opt/homebrew/lib/liblz4.a -> ../Cellar/lz4/1.11.1/lib/liblz4.a
+lrwxr-xr-x@ 1 chi  admin  37 Nov 12 00:16 /opt/homebrew/lib/liblz4.dylib -> ../Cellar/lz4/1.11.1/lib/liblz4.dylib
+lrwxr-xr-x@ 1 chi  admin  19 Nov 12 00:16 /opt/homebrew/opt/lz4/lib/liblz4.dylib -> liblz4.1.11.1.dylib
+=== brew link check ===
+/opt/homebrew/Cellar/lz4/1.11.1/INSTALL_RECEIPT.json
+/opt/homebrew/Cellar/lz4/1.11.1/LICENSE
+/opt/homebrew/Cellar/lz4/1.11.1/bin/lz4cat
+/opt/homebrew/Cellar/lz4/1.11.1/bin/lz4
+/opt/homebrew/Cellar/lz4/1.11.1/bin/lz4c
+/opt/homebrew/Cellar/lz4/1.11.1/bin/unlz4
+/opt/homebrew/Cellar/lz4/1.11.1/.brew/lz4.rb
+/opt/homebrew/Cellar/lz4/1.11.1/include/lz4.h
+/opt/homebrew/Cellar/lz4/1.11.1/include/lz4file.h
+/opt/homebrew/Cellar/lz4/1.11.1/include/lz4frame_static.h
+=== clang search ===
+30:"/tmp/lz4-probe"
+32:"-llz4"
+=== xcrun ===
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk

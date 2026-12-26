@@ -1,0 +1,8 @@
+=== core.ignorecase ===
+true
+=== check-ignore files ===
+.gitignore:40:!tests/priv/*Sv*/**/*.S	tests/priv/ExceptionsVx/ExceptionsVx-00.S
+.gitignore:38:tests/priv/**/*.S	tests/priv/ExceptionsSm/ExceptionsSm-00.S
+.gitignore:40:!tests/priv/*Sv*/**/*.S	tests/priv/ExceptionsSv/ExceptionsSv-00.S
+=== ExceptionsVx listing count ===
+      43

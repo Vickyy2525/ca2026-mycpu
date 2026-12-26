@@ -54,6 +54,8 @@ COUNTS = {
     "qrcode": [
         ("-" + ecc, re.compile(r"^perf: ecc=" + ecc + r" cycles=\d+ instret=(\d+)$", re.M)) for ecc in "LMQH"
     ],
+    "bonsai_naive": [("", re.compile(r"^perf: instret (\d+)$", re.M))],
+    "bonsai_opt": [("", re.compile(r"^perf: instret (\d+)$", re.M))],
 }
 SLOT_ENTRIES = ("platform_putchar", "platform_exit", "bench_mark_start", "bench_mark_stop", "platform_init")
 PLATFORMS = ("mycpu", "rv32emu")
@@ -236,7 +238,7 @@ def main(argv):
     ap.add_argument("--csv")
     ap.add_argument("models", nargs="+", metavar="LABEL=VSIM")
     a = ap.parse_args(argv)
-    benches = a.bench or ["dhrystone", "duremark", "qrcode"]
+    benches = a.bench or ["dhrystone", "duremark", "qrcode", "bonsai_naive", "bonsai_opt"]
     max_cycles = os.environ.get("MAX_CYCLES", "2000000000")
     models = []
     for m in a.models:

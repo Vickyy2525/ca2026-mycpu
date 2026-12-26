@@ -1,0 +1,28 @@
+=== externals ===
+total 0
+drwxr-xr-x@  7 chi  staff   224 Dec 27 00:00 .
+drwxr-xr-x@ 40 chi  staff  1280 Dec 27 00:16 ..
+-rw-r--r--@  1 chi  staff     0 Dec 27 00:00 .rv32emu-73265fcc3eba2d7d643fb2f66f1a7ffefebf5e64
+drwxr-xr-x@ 55 chi  staff  1760 Dec 27 00:00 chisel-bootcamp
+drwxr-xr-x@ 37 chi  staff  1184 Dec 27 00:00 riscv-arch-test
+drwxr-xr-x@ 32 chi  staff  1024 Dec 27 00:00 rv32emu
+drwxr-xr-x@  6 chi  staff   192 Dec 27 00:00 sail-riscv
+=== yosys search ===
+=== fetch stamps ===
+total 0
+drwxr-xr-x@  7 chi  staff   224 Dec 27 00:00 .
+drwxr-xr-x@ 40 chi  staff  1280 Dec 27 00:16 ..
+-rw-r--r--@  1 chi  staff     0 Dec 27 00:00 .rv32emu-73265fcc3eba2d7d643fb2f66f1a7ffefebf5e64
+drwxr-xr-x@ 55 chi  staff  1760 Dec 27 00:00 chisel-bootcamp
+drwxr-xr-x@ 37 chi  staff  1184 Dec 27 00:00 riscv-arch-test
+drwxr-xr-x@ 32 chi  staff  1024 Dec 27 00:00 rv32emu
+drwxr-xr-x@  6 chi  staff   192 Dec 27 00:00 sail-riscv
+1fdc4d1b0071a67e7951dac286b1531c902bd652
+70907fc6710829794739d48ae7a8be861360263f
+rv32emu-built
+sail-ok
+=== which tools versions preview ===
+Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101
+riscv-none-elf-gcc (xPack GNU RISC-V Embedded GCC arm64) 15.2.0
+Python 3.15.3
+cmake version 4.4.5

@@ -4,6 +4,7 @@
 expected.txt whitespace=-blank-at-eof,-trailing-space
 /web/vendor/** whitespace=-blank-at-eof,-trailing-space,-space-before-tab
 /tests/riscv-tests/LICENSE* whitespace=-blank-at-eof
+/results/**/*.log whitespace=-blank-at-eof,-trailing-space
 
 # Binary files that are committed on purpose: the pre-commit hook refuses any other one.
 /sim/tests/golden/*.ppm.gz binary
@@ -11,3 +12,4 @@ expected.txt whitespace=-blank-at-eof,-trailing-space
 /5-soc/doc/bus-waves.png binary
 /handout/img/*.png binary
 /web/examples/**/uart.bin binary
+/results/t1/*.bin binary

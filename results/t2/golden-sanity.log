@@ -1,0 +1,3 @@
+token0 matches golden_rows: PASS
+max relative gap vs T1 FP32 rows: 3.84914e-06
+row0 hw 0.07616480637807399

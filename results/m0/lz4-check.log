@@ -1,0 +1,40 @@
+=== brew lz4 ===
+==> Downloading Homebrew API data
+✔︎ JSON API packages.arm64_sonoma.jws.json
+/opt/homebrew/Cellar/lz4/1.11.1/INSTALL_RECEIPT.json
+/opt/homebrew/Cellar/lz4/1.11.1/LICENSE
+/opt/homebrew/Cellar/lz4/1.11.1/bin/lz4cat
+/opt/homebrew/Cellar/lz4/1.11.1/bin/lz4
+/opt/homebrew/Cellar/lz4/1.11.1/bin/lz4c
+/opt/homebrew/Cellar/lz4/1.11.1/bin/unlz4
+/opt/homebrew/Cellar/lz4/1.11.1/.brew/lz4.rb
+/opt/homebrew/Cellar/lz4/1.11.1/include/lz4.h
+/opt/homebrew/Cellar/lz4/1.11.1/include/lz4file.h
+/opt/homebrew/Cellar/lz4/1.11.1/include/lz4frame_static.h
+/opt/homebrew/Cellar/lz4/1.11.1/include/lz4hc.h
+/opt/homebrew/Cellar/lz4/1.11.1/include/lz4frame.h
+/opt/homebrew/Cellar/lz4/1.11.1/sbom.spdx.json
+/opt/homebrew/Cellar/lz4/1.11.1/README.md
+/opt/homebrew/Cellar/lz4/1.11.1/NEWS
+/opt/homebrew/Cellar/lz4/1.11.1/lib/pkgconfig/liblz4.pc
+/opt/homebrew/Cellar/lz4/1.11.1/lib/cmake/lz4/lz4Config.cmake
+/opt/homebrew/Cellar/lz4/1.11.1/lib/cmake/lz4/lz4ConfigVersion.cmake
+/opt/homebrew/Cellar/lz4/1.11.1/lib/cmake/lz4/lz4Targets-release.cmake
+/opt/homebrew/Cellar/lz4/1.11.1/lib/cmake/lz4/lz4Targets.cmake
+/opt/homebrew/Cellar/lz4/1.11.1/lib/liblz4.1.11.1.dylib
+/opt/homebrew/Cellar/lz4/1.11.1/lib/liblz4.a
+/opt/homebrew/Cellar/lz4/1.11.1/lib/liblz4.dylib
+/opt/homebrew/Cellar/lz4/1.11.1/lib/liblz4.1.dylib
+/opt/homebrew/Cellar/lz4/1.11.1/share/man/man1/lz4cat.1
+/opt/homebrew/Cellar/lz4/1.11.1/share/man/man1/unlz4.1
+/opt/homebrew/Cellar/lz4/1.11.1/share/man/man1/lz4.1
+/opt/homebrew/Cellar/lz4/1.11.1/share/man/man1/lz4c.1
+=== liblz4 ===
+(eval):1: no matches found: /usr/local/lib/liblz4*
+=== pkg-config ===
+-L/opt/homebrew/opt/lz4/lib -llz4
+=== previous Vsim ===
+ls: build/t5-forward/Vsim: No such file or directory
+=== LIBRARY_PATH DYLD ===
+LIBRARY_PATH=
+CPATH=

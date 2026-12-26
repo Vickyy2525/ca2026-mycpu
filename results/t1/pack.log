@@ -1,0 +1,6 @@
+tensor blk.0.attn_q.weight Q1_0 2048x2048
+tile rows 0:256 cols 0:512
+tile_blocks.bin 18432 B
+signs.bin 16384 B
+scales.bin 2048 B
+weights.h 181947 B

@@ -144,6 +144,15 @@ SHARED_SRCS_quiz-sine  := quiz/abi.c
 SHARED_SRCS_quiz-nn    := quiz/abi.c
 SHARED_SRCS_quiz-enc   := quiz/abi.c
 
+# Bonsai baselines share the kernels in software/bonsai/. Later programs of
+# the same note include those headers with -Ibonsai.
+SHARED_SRCS_bonsai_naive := bonsai/q1_0_ref.c
+SHARED_SRCS_bonsai_opt := bonsai/q1_0_opt.c
+CFLAGS_bonsai_naive := -Ibonsai
+CFLAGS_bonsai_opt := -Ibonsai
+CFLAGS_bonsai_kv := -Ibonsai
+CFLAGS_bonsai_hw := -Ibonsai
+
 # The shell (T5-08) runs the benchmarks and nyancat, and draws the QR styles
 # of qrcode-vga, so it is built with their sources, each main renamed (and
 # dhrystone's exit, which ends the run) so that it comes back to the prompt:

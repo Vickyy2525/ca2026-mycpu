@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 # External repositories fetched by the Makefile (no submodules)
 /externals
+/external/
+/models/
 
 # Build output
 # build/ in every project too: ChiselSim writes <project>/build/chiselsim (Test user.dir)

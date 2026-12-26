@@ -1,0 +1,49 @@
+==> Auto-updating Homebrew...
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+Warning: You are using macOS 14.
+We (and Apple) do not provide support for this old version.
+
+Homebrew no longer builds bottles for this configuration.
+Consider MacPorts, which provides binary packages for this macOS version:
+  https://www.macports.org
+
+Warning: The following taps are not trusted:
+  carlocab/personal
+
+Homebrew is currently ignoring formulae, casks and commands
+from these taps because tap trust is required.
+Prefer trusting only the specific formulae, casks or commands you need.
+Trust installed formulae from these taps with:
+  brew trust --formula carlocab/personal/unrar
+Trust other specific casks and commands with:
+  brew trust --cask <user>/<tap>/<cask>
+  brew trust --command <user>/<tap>/<command>
+Whole-tap trust is broader and includes all current and future formulae,
+casks and commands from the listed taps. Trust whole taps with:
+  brew trust carlocab/personal
+Untap them with:
+  brew untap carlocab/personal
+For more information, see:
+  https://docs.brew.sh/Tap-Trust
+
+==> Fetching downloads for: z3
+==> Downloading https://raw.githubusercontent.com/Homebrew/homebrew-core/1ea084aa93309f1e80eff5cf4609f04494724992/Formula/z/z3.rb
+Already downloaded: /var/folders/cl/499p5jpx171097rmvt0jw0lh0000gn/T/cursor-sandbox-cache/5c17495f6f5761ba9a8e69e47df28ae5/homebrew/downloads/3026ef35e1898fc9319f0d7688235363a6c3f082066c3c7325b951402973f8f0--z3.rb
+✔︎ API Source z3.rb
+✔︎ Formula z3 (5.5.0)
+Warning: Your Xcode (15.4) is outdated.
+Please update to Xcode 16.2 (or delete it).
+Xcode can be updated from the App Store.
+
+==> cmake -S . -B build -DZ3_LINK_TIME_OPTIMIZATION=ON -DZ3_INCLUDE_GIT_DESCRIBE
+==> cmake --build build
+==> cmake --install build
+==> make -C contrib/qprofdiff
+
+This is a Tier 3 configuration:
+  https://docs.brew.sh/Support-Tiers#tier-3
+Please do not file Homebrew issues for problems specific to Tier 3.
+Ask the community on Homebrew Discussions:
+  https://github.com/orgs/Homebrew/discussions
+🍺  /opt/homebrew/Cellar/z3/5.5.0: 173 files, 49.3MB, built in 14 minutes

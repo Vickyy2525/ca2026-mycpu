@@ -1,0 +1,33 @@
+=== sizes ===
+-rw-r--r--@ 1 chi  staff     544 Dec 27 01:50 results/t1/acts.bin
+-rw-r--r--@ 1 chi  staff    3674 Dec 27 01:50 results/t1/acts.h
+-rw-r--r--@ 1 chi  staff  163200 Dec 27 01:50 results/t1/acts_all.bin
+-rw-r--r--@ 1 chi  staff  614400 Dec 27 01:50 results/t1/acts_f32_all.bin
+-rw-r--r--@ 1 chi  staff   18432 Dec 27 01:51 results/t1/rebuilt.bin
+-rw-r--r--@ 1 chi  staff    2048 Dec 27 01:50 results/t1/scales.bin
+-rw-r--r--@ 1 chi  staff   16384 Dec 27 01:50 results/t1/signs.bin
+-rw-r--r--@ 1 chi  staff   18432 Dec 27 01:50 results/t1/tile_blocks.bin
+-rw-r--r--@ 1 chi  staff  181947 Dec 27 01:50 results/t1/weights.h
+-rw-r--r--@ 1 chi  staff      78 Dec 27 01:51 results/t1/window.txt
+-rw-r--r--@ 1 chi  staff    3674 Dec 27 01:51 software/bonsai/acts.h
+-rw-r--r--@ 1 chi  staff  181947 Dec 27 01:50 software/bonsai/weights.h
+=== expected sizes ===
+results/t1/tile_blocks.bin: 18432 B (expected 18432)
+results/t1/signs.bin: 16384 B (expected 16384)
+results/t1/scales.bin: 2048 B (expected 2048)
+results/t1/acts.bin: 544 B (expected 544)
+results/t1/acts_all.bin: 163200 B (expected 163200)
+results/t1/acts_f32_all.bin: 614400 B (expected 614400)
+results/t1/rebuilt.bin: 18432 B (expected 18432)
+software/bonsai/weights.h matches results: True
+software/bonsai/acts.h matches results: True
+PASS
+=== window.txt ===
+emin_w -6
+emax_w -4
+emin_a -11
+emax_a -8
+max_sum_abs_terms 1.1957508632913232
+=== no C kernels yet ===
+acts.h
+weights.h

@@ -1,0 +1,18 @@
+=== rv32emu status ===
+ D build/cc.elf
+ D build/chacha20.elf
+ D build/coro.elf
+ D build/fibonacci.elf
+ D build/hello.elf
+ D build/ieee754.elf
+ D build/jit-bf.elf
+ D build/perfcount.elf
+ D build/readelf.elf
+ D build/smolnes.elf
+=== rv32emu HEAD ===
+73265fcc3eba2d7d643fb2f66f1a7ffefebf5e64
+=== mise/uv/ruby ===
+/Users/chi/.local/bin/mise
+/Users/chi/.local/bin/uv
+/usr/bin/ruby
+ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin23]

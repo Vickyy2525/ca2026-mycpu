@@ -1,0 +1,53 @@
+[info] welcome to sbt 1.13.1 (Homebrew Java 17.0.16)
+[info] loading settings for project ca2026-mycpu-bonsai-build from plugins.sbt...
+[info] loading project definition from /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/)
+[info] compiling 1 Scala source to /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc/target/scala-2.13/classes ...
+[info] done compiling
+[info] compiling 1 Scala source to /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc/target/scala-2.13/test-classes ...
+[info] done compiling
+[info] BonsaiEngineSpec:
+[info] BonsaiEngine
+seed 20261227
+negate 100000
+mask 100000
+all-plus PASS
+all-minus PASS
+127 PASS
+-127 PASS
+-128 PASS
+acc-pos-ovf PASS
+acc-neg-ovf PASS
+ovf-sticky-cancel PASS
+out-pos-sat PASS
+out-neg-sat PASS
+corners 10
+mismatches 0
+mismatch sum=30/32 acc=32985348833280/35184372088832 out=503316480/536870912 ovf=false/false
+mismatch sum=3810/4064 acc=4189139301826560/4468415255281664 out=2147483647/2147483647 ovf=true/true
+mismatch sum=-3810/-4064 acc=-4189139301826560/-4468415255281664 out=-2147483648/-2147483648 ovf=true/true
+mismatch sum=3810/4064 acc=9223372036854775807/9223372036854775807 out=2147483647/2147483647 ovf=true/true
+mismatch sum=3810/4064 acc=9223372036854775807/9223372036854775807 out=2147483647/2147483647 ovf=true/true
+mismatch sum=-3840/-4096 acc=-9223372036854775808/-9223372036854775808 out=-2147483648/-2147483648 ovf=true/true
+mismatch sum=3810/4064 acc=67026228829224960/71494644084506624 out=2147483647/2147483647 ovf=true/true
+mutant bonsai-lane31 killed
+[info] - should match the Scala model on 100000 negate blocks, 100000 mask blocks, and 10 corners
+[info]   + seed 20261227 
+[info]   + all-plus PASS 
+[info]   + all-minus PASS 
+[info]   + 127 PASS 
+[info]   + -127 PASS 
+[info]   + -128 PASS 
+[info]   + acc-pos-ovf PASS 
+[info]   + acc-neg-ovf PASS 
+[info]   + ovf-sticky-cancel PASS 
+[info]   + out-pos-sat PASS 
+[info]   + out-neg-sat PASS 
+[info]   + mutant bonsai-lane31 killed 
+[info] Run completed in 2 minutes, 12 seconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 143 s (0:02:23.0), completed 2026年12月27日 上午2:13:30

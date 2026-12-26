@@ -1,0 +1,18 @@
+=== git branch ===
+term-project-bonsai
+=== git HEAD ===
+56e97e35ba1f08c4fed0a43dba3b739ccc510e08
+=== git status ===
+?? .cursorrules
+?? results/
+=== PATH tools ===
+/opt/homebrew/bin/verilator
+/Users/chi/riscv/toolchain/bin/riscv-none-elf-gcc
+/opt/homebrew/bin/sbt
+/opt/homebrew/bin/python3
+/opt/homebrew/bin/cmake
+/usr/bin/java
+no student.json
+externals
+no external dir
+no models dir

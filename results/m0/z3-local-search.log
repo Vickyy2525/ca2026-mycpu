@@ -1,0 +1,9 @@
+=== anaconda z3 ===
+(eval):1: no matches found: /Users/chi/anaconda3/lib/libz3*
+=== find libz3 dylib ===
+/usr/local/lib/libz3.4.14.0.0.dylib
+/usr/local/lib/libz3.4.14.dylib
+/usr/local/lib/libz3.dylib
+/usr/local/Cellar/z3/4.14.0/lib/libz3.4.14.0.0.dylib
+/usr/local/Cellar/z3/4.14.0/lib/libz3.4.14.dylib
+/usr/local/Cellar/z3/4.14.0/lib/libz3.dylib

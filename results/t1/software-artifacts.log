@@ -1,0 +1,22 @@
+-rwxr-xr-x@ 1 chi  staff  39792 Dec 27 01:57 build/sw/mycpu/rv32im_zicsr/bonsai_naive.elf
+-rwxr-xr-x@ 1 chi  staff  39928 Dec 27 01:57 build/sw/mycpu/rv32im_zicsr/bonsai_opt.elf
+/Users/chi/riscv/toolchain/bin/riscv-none-elf-objdump -d /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/bonsai_naive.elf > /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/bonsai_naive.dis
+/Users/chi/riscv/toolchain/bin/riscv-none-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -O2 -ffreestanding -nostdlib -nostdinc -isystem runtime/include -static -std=gnu11 -Wall -MD -MP -DMYCPU   -Ibonsai -Iprograms/bonsai_opt -c programs/bonsai_opt/main.c -o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/obj/bonsai_opt/main.o
+programs/bonsai_opt/main.c: In function 'main':
+programs/bonsai_opt/main.c:32:25: warning: format '%x' expects argument of type 'unsigned int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+   32 |     printf("checksum=%08x\n", checksum_sumi(sumi));
+      |                      ~~~^     ~~~~~~~~~~~~~~~~~~~
+      |                         |     |
+      |                         |     uint32_t {aka long unsigned int}
+      |                         unsigned int
+      |                      %08lx
+programs/bonsai_opt/main.c:34:27: warning: format '%x' expects argument of type 'unsigned int', but argument 3 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+   34 |         printf("f32 %u %08x\n", row, q1_0_f32_bits(out[row]));
+      |                        ~~~^          ~~~~~~~~~~~~~~~~~~~~~~~
+      |                           |          |
+      |                           |          uint32_t {aka long unsigned int}
+      |                           unsigned int
+      |                        %08lx
+/Users/chi/riscv/toolchain/bin/riscv-none-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -O2 -ffreestanding -nostdlib -nostdinc -isystem runtime/include -static -std=gnu11 -Wall -MD -MP -DMYCPU   -Ibonsai  -Iprograms/bonsai_opt -c bonsai/q1_0_opt.c -o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/obj/bonsai_opt/bonsai-q1_0_opt.o
+/Users/chi/riscv/toolchain/bin/riscv-none-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -nostdlib -static -T runtime/link.ld -Wl,--no-warn-rwx-segments -Wl,-Map=/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/bonsai_opt.map -o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/bonsai_opt.elf /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/obj/runtime/crt0.o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/obj/bonsai_opt/main.o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/obj/bonsai_opt/bonsai-q1_0_opt.o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/obj/runtime/libc.o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/obj/runtime/printf.o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/obj/runtime/uart.o /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/obj/runtime/platform_mycpu.o -lgcc
+/Users/chi/riscv/toolchain/bin/riscv-none-elf-objdump -d /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/bonsai_opt.elf > /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/mycpu/rv32im_zicsr/bonsai_opt.dis

@@ -1,0 +1,6 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'
+act4: /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/riscv-arch-test has local changes:
+?? tests/priv/ExceptionsVx/
+make[1]: *** [Makefile:171: check-pin] Error 1
+make: *** [Makefile:165: act4] Error 2
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'

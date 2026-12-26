@@ -1,0 +1,66 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'
+  ACT4    mycpu-t3: generating ELFs -> /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/act4/mycpu-t3/elfs
+mise [deps.bundler]  Bundle complete! 4 Gemfile dependencies, 74 gems now installed.
+[deps.bundler] Bundle complete! 4 Gemfile dependencies, 74 gems now installed.
+mise [deps.bundler]  Use `bundle info [gemname]` to see where a bundled gem is installed.
+[deps.bundler] Use `bundle info [gemname]` to see where a bundled gem is installed.
+mise [deps.bundler] ✓ done
+[deps.uv] Resolved 21 packages in 14ms
+[deps.uv]    Building act @ file:///Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/riscv-arch-test/framework
+[deps.uv]    Building covergroupgen @ file:///Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/riscv-arch-test/generators/coverage
+[deps.uv]    Building testgen @ file:///Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/riscv-arch-test/generators/testgen
+[deps.uv]       Built act @ file:///Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/riscv-arch-test/framework
+[deps.uv]       Built testgen @ file:///Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/riscv-arch-test/generators/testgen
+[deps.uv]       Built covergroupgen @ file:///Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/riscv-arch-test/generators/coverage
+[deps.uv] Prepared 3 packages in 15ms
+[deps.uv] Uninstalled 3 packages in 4ms
+[deps.uv] Installed 3 packages in 4ms
+[deps.uv]  - act==0.3.0 (from file:///Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/externals/riscv-arch-test/framework)
+[deps.uv]  + act==0.3.0 (from file:///Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/riscv-arch-test/framework)
+[deps.uv]  - covergroupgen==0.2.0 (from file:///Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/externals/riscv-arch-test/generators/coverage)
+[deps.uv]  + covergroupgen==0.2.0 (from file:///Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/riscv-arch-test/generators/coverage)
+[deps.uv]  - testgen==0.5.0 (from file:///Users/chi/NCKU/115-1/CA/HW3/ca2026-mycpu/externals/riscv-arch-test/generators/testgen)
+[deps.uv]  + testgen==0.5.0 (from file:///Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/externals/riscv-arch-test/generators/testgen)
+mise [deps.uv]     ✓ done
+
+✗ FAILED: UDB config validation (mycpu-t3)
+  Output: /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/act4/mycpu-t3/.validated
+  Error output:
+    UDB configuration validation failed for mycpu-t3.yaml
+    bundler: failed to load command: udb (/Users/chi/.local/share/mise/installs/ruby/3.4.11/bin/udb)
+    /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/ffi-1.17.4-arm64-darwin/lib/ffi/dynamic_library.rb:94:in 'FFI::DynamicLibrary.load_library': Could not open library '/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so.4.8': dlopen(/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so.4.8, 0x0005): tried: '/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so.4.8' (not a mach-o file), '/System/Volumes/Preboot/Cryptexes/OS/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so.4.8' (no such file), '/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so.4.8' (not a mach-o file). (LoadError)
+    Could not open library '/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so': dlopen(/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so, 0x0005): tried: '/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so' (not a mach-o file), '/System/Volumes/Preboot/Cryptexes/OS/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so' (no such file), '/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3.so' (not a mach-o file).
+    Could not open library '/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/z3': dlopen(/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/z3, 0x0005): tried: '/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/z3' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/z3' (no such file), '/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/z3' (no such file).
+    Could not open library '/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3': dlopen(/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3, 0x0005): tried: '/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3' (no such file), '/Users/chi/.cache/udb/z3/z3-5.1.0/arm64/libz3' (no such file).
+    Searched in <system library path>, /opt/homebrew/lib, /opt/local/lib, /usr/local/lib, /usr/lib
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/udb-0.1.18/lib/udb/z3_loader.rb:43:in 'FFI::DynamicLibrary.load_library'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/ffi-1.17.4-arm64-darwin/lib/ffi/library.rb:95:in 'block in FFI::Library#ffi_lib'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/ffi-1.17.4-arm64-darwin/lib/ffi/library.rb:94:in 'Array#map'
+    ... 31 line(s) omitted; re-run with --verbose to see full output ...
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/3.4.0/bundled_gems.rb:82:in 'Kernel.require'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/3.4.0/bundled_gems.rb:82:in 'block (2 levels) in Kernel#replace_require'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/udb-0.1.18/bin/udb:9:in '<top (required)>'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/bin/udb:25:in 'Kernel#load'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/bin/udb:25:in '<top (required)>'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/lib/bundler/cli/exec.rb:61:in 'Kernel.load'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/lib/bundler/cli/exec.rb:61:in 'Bundler::CLI::Exec#kernel_load'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/lib/bundler/cli/exec.rb:24:in 'Bundler::CLI::Exec#run'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/lib/bundler/cli.rb:521:in 'Bundler::CLI#exec'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/lib/bundler/vendor/thor/lib/thor/command.rb:28:in 'Bundler::Thor::Command#run'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/lib/bundler/vendor/thor/lib/thor/invocation.rb:127:in 'Bundler::Thor::Invocation#invoke_command'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/lib/bundler/vendor/thor/lib/thor.rb:538:in 'Bundler::Thor.dispatch'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/lib/bundler/cli.rb:35:in 'Bundler::CLI.dispatch'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/lib/bundler/vendor/thor/lib/thor/base.rb:585:in 'Bundler::Thor::Base::ClassMethods#start'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/lib/bundler/cli.rb:29:in 'Bundler::CLI.start'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/exe/bundle:28:in 'block in <top (required)>'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/lib/bundler/friendly_errors.rb:118:in 'Bundler.with_friendly_errors'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/lib/ruby/gems/3.4.0/gems/bundler-4.0.23/exe/bundle:20:in '<top (required)>'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/bin/bundle:25:in 'Kernel#load'
+        from /Users/chi/.local/share/mise/installs/ruby/3.4.11/bin/bundle:25:in '<main>'
+
+  Action: validate_udb_config(/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/tests/act4/cores/mycpu-t3/mycpu-t3.yaml, /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/act4/mycpu-t3/.validated)
+✗ DUT prep failed: 1 task(s)
+make[2]: *** [Makefile:181: elfs] Error 1
+make[1]: *** [Makefile:211: elfs] Error 2
+make: *** [Makefile:165: act4] Error 2
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'

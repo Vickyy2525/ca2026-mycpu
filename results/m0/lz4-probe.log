@@ -1,0 +1,17 @@
+=== env flags ===
+LDFLAGS=
+CPPFLAGS=
+LIBRARY_PATH=
+CPATH=
+PATH=/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/external/.venv/bin:/Users/chi/.local/bin:/Users/chi/riscv/toolchain/bin:/Users/chi/.local/bin:/opt/homebrew/bin:/usr/local/bin:/Users/chi/xpack-riscv-none-elf-gcc-15.2.0-1/bin:/Users/chi/.local/bin:/Users/chi/perl5/bin:/Users/chi/development/flutter/bin:/opt/homebrew/opt/make/libexec/gnubin:/Users/chi/anaconda3/bin:/Users/chi/development/flutter/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/usr/X11/bin
+=== clang++ -llz4 without extra flags ===
+ld: library 'lz4' not found
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+exit:1
+=== clang++ -L/opt/homebrew/lib -llz4 ===
+exit:0
+=== default lib search ===
+programs: =/Library/Developer/CommandLineTools/usr/bin
+libraries: =/Library/Developer/CommandLineTools/usr/lib/clang/16
+=== ld -lz4 ===
+ld: library not found for -lz4

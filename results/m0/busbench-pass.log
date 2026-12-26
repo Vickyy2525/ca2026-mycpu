@@ -1,0 +1,21 @@
+=== csv ===
+name,cycles_per_word
+lw,3.320
+lwsw,6.257
+sw,3.319
+=== pass conditions ===
+run1 {'lw': 13600, 'lwsw': 25630, 'sw': 13595}
+run2 {'lw': 13600, 'lwsw': 25630, 'sw': 13595}
+sw cycles/word = 3.319 >= 2.0
+both runs identical
+csv ['name,cycles_per_word', 'lw,3.320', 'lwsw,6.257', 'sw,3.319']
+PASS
+=== perf2csv missing key (expect nonzero) ===
+perf2csv: missing keys: lwsw
+missing exit=1
+=== perf2csv duplicate key (expect nonzero) ===
+/tmp/perf2csv-dup.log:2: duplicate perf key 'lw'
+dup exit=1
+=== perf2csv malformed (expect nonzero) ===
+/tmp/perf2csv-bad.log:1: malformed perf line: 'perf: lw 1'
+malformed exit=1

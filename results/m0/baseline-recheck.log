@@ -1,0 +1,14 @@
+=== model file ===
+-rw-r--r--@ 1 chi  staff  248302272 Dec 27 00:18 models/Bonsai-1.7B-Q1_0.gguf
+3d7c6c90dd98717a203adb22d5eacd2581850e40aa5327e144b97766cae5f7e3  models/Bonsai-1.7B-Q1_0.gguf
+=== Vsim ===
+-rwxr-xr-x@ 1 chi  staff  980104 Dec 27 00:30 build/t5-forward/Vsim
+=== logs exist ===
+-rw-r--r--@ 1 chi  staff  4190 Dec 27 00:49 results/development-log.md
+-rw-r--r--@ 1 chi  staff  2130 Dec 27 00:49 results/m0/act4.log
+-rw-r--r--@ 1 chi  staff    95 Dec 27 00:20 results/m0/model.sha256
+-rw-r--r--@ 1 chi  staff  1838 Dec 27 00:31 results/m0/riscv-tests.log
+-rw-r--r--@ 1 chi  staff   335 Dec 27 00:30 results/m0/verilator.log
+-rw-r--r--@ 1 chi  staff  1541 Dec 27 00:20 results/toolchain.txt
+=== git HEAD ===
+56e97e35ba1f08c4fed0a43dba3b739ccc510e08
