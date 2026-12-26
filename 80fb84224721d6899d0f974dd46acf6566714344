@@ -1,0 +1,31 @@
+{
+ "schema": 2,
+ "student": "N26140820",
+ "email": "vickyyyyy2525@gmail.com",
+ "head": "80fb84224721d6899d0f974dd46acf6566714344",
+ "base": "56e97e35ba1f08c4fed0a43dba3b739ccc510e08",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/BonsaiEngine.scala"
+ ],
+ "change_sha256": "b6587315112d4974a2f0c18a06ca82487b146093a45bfe35ce5aec0a3e3e81be",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/BonsaiEngine.scala",
+   "line": 145,
+   "exercise": null,
+   "quote": "  def outSaturates(acc: SInt, outShift: UInt): Bool = {",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "outSaturates takes the full 64-bit signed accumulator (acc: SInt) and outShift: UInt, shifts right arithmetically, and compares at 64-bit width before any truncation to 32 bits, returning a Bool so OVF can be latched as a separate sticky status bit. If it compared after truncating to 32 bits, the upper overflow bits would be discarded and out-of-range values would wrap and miss overflow. If it checked acc before shifting by outShift, values that fit in signed 32-bit OUT after the shift would falsely set OVF. Using >= or <= instead of strict > or < would falsely flag exact 32-bit boundaries (2^31 - 1 and -2^31), and using && instead of || would never be true."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/BonsaiEngine.scala",
+   "line": 190,
+   "exercise": null,
+   "quote": "  scale.io.valid  := tree.io.outValid && !io.start",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "This line matters when io.start is asserted (1) in the same cycle that a residual output from the previous SignTree pipeline stage finishes (tree.io.outValid == 1). With && !io.start, scale.io.valid is forced to 0 so the ScaleUnit clears its accumulator cleanly instead of accumulating a stale block sum on top of the new run's start. Without !io.start, scale.io.valid would be 1 on that start cycle, corrupting the new accumulation with the previous run's last term (and potentially latching a spurious OVF). BonsaiEngineSpec (specifically the back-to-back corner/accumulator tests such as ovf-sticky-cancel, acc-pos-ovf, acc-neg-ovf, or sequential row runs) would fail with an accumulator/OUT mismatch or unexpected sticky OVF."
+  }
+ ],
+ "answered_at": "2026-12-27T03:20:47+0800"
+}
