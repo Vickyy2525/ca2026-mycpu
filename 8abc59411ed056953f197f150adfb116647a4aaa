@@ -1,0 +1,32 @@
+{
+ "schema": 2,
+ "student": "N26140820",
+ "email": "vickyyyyy2525@gmail.com",
+ "head": "8abc59411ed056953f197f150adfb116647a4aaa",
+ "base": "80fb84224721d6899d0f974dd46acf6566714344",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/BonsaiDma.scala",
+  "5-soc/src/main/scala/mycpu/soc/Soc.scala"
+ ],
+ "change_sha256": "0cba73857c32c1d763097c531f3dc54f8170609b07c4a1036554519ed71e131d",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Soc.scala",
+   "line": 79,
+   "exercise": null,
+   "quote": "    Axi4LiteMaster.mutants ++ Axi4LiteXbar.mutants ++ Axi4LiteRam.mutants ++ Vga.mutants ++ Uart.mutants ++",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "It uses Scala's set-union operator (++) to combine each SoC component's Set[String] of mutant names—including BonsaiDma.mutants—into a single flat Set[String] on SocConfig. Using + instead of ++ would fail to type-check because + appends a single String element rather than merging another Set[String], and using & or -- would drop mutant names instead of collecting them. If BonsaiDma.mutants were omitted from this union, SocConfig.withMutant(\"bonsai-arb-swap\") would route the name to the core's PipelineConfig (since any name outside SocConfig.mutants is treated as a core mutant), causing an invalid-mutant error and breaking BonsaiDmaSpec's mutant-killing fixture. Composing the component sets instead of hardcoding strings also keeps SocConfig in sync with each module's own mutant set."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Soc.scala",
+   "line": 181,
+   "exercise": null,
+   "quote": "    ramArb.io.low <> bonsai.io.axi",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "In a normal run where both the CPU data port and the Bonsai DMA raise ARVALID = 1 on the same cycle, connecting bonsai.io.axi to ramArb.io.low makes Axi4LiteArbiter grant the CPU first (CPU arready = 1, DMA arready = 0), so the CPU read completes immediately while the DMA waits one cycle. If this wiring is wrong (such as swapping it onto io.high), the tie case in BonsaiDmaSpec fails because the DMA wins the simultaneous read instead of the CPU; if disconnected, DMA transfers never reach RAM and stream/shapes in BonsaiDmaSpec time out."
+  }
+ ],
+ "answered_at": "2026-12-29T10:45:24+0800"
+}
