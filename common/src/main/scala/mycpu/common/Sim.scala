@@ -23,6 +23,8 @@ object MemMap {
   val vgaSize: Long     = 0x10000L
   val phoneBase: Long   = 0x20100000L // T5 only: the phone's display and input
   val phoneSize: Long   = 0x40000L
+  val bonsaiBase: Long  = 0x20200000L
+  val bonsaiSize: Long  = 0x1000L
   val ramBase: Long     = 0x80000000L
   val ramBytes: Int     = 4 << 20     // 4 MiB by default (a parameter of each system)
 

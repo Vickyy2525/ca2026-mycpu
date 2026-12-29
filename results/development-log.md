@@ -382,4 +382,67 @@ T3/DMA is not started.
 4. The lane-31 mutant is killed: `mutant bonsai-lane31 killed` is in `results/t2/spec.log`.
 5. Both inequalities hold for LSB 40 in `results/t2/lsb.txt`.
 
-T2 stops here. T3 is not started.
+T2 stops here.
+
+## 2026-12-27 — T3 (DMA master and RAM sharing)
+
+Commit: `80fb84224721d6899d0f974dd46acf6566714344` (`term-project-bonsai`)
+
+The mode-1 `scores` pass of `stream` is left for T4. Every other T3 requirement is in this section.
+
+### Steps 1–7. Hardware, map, registers, mutant
+
+- Added `5-soc/src/main/scala/mycpu/soc/BonsaiDma.scala`: AXI4-Lite master, one transaction outstanding, back-to-back reads, row results held until a later row-boundary write.
+- `BonsaiDma` takes `MemMap.ramBase` and `config.ramBytes`. Addresses outside that window set `ERR` and issue no bus request.
+- `MemMap.bonsaiBase = 0x20200000L`, `bonsaiSize = 0x1000L`.
+- `Soc.scala`: `Axi4LiteArbiter` in front of `ram.io.d` (`io.high` = crossbar RAM D, `io.low` = DMA). `Axi4LiteXbar` is unchanged. `Soc.Bonsai = 7`, `Soc.Ram = 6`. `0x3000_0000` stays unmapped.
+- Checkers: DMA master bound 1, `ramArb.io.slave` bound 2.
+- `bonsai-arb-swap` is in `BonsaiDma.mutants` and `SocConfig.mutants`. It is not in `MUTANTS` in `5-soc/Makefile`.
+- `software/runtime/include/mmio.h`: offsets `0x00`–`0x44`, reset `LSB = 40`, `OUT_SHIFT = 16`.
+- `SocSpec.scala:111`: checker count `4 + Axi4LiteXbar.ports(...)`.
+
+### Step 8. `BonsaiDmaSpec`
+
+- Command: `sbt "soc/testOnly mycpu.soc.BonsaiDmaSpec"`
+- Exit status: 0
+- Output: `results/t3/dma-spec.log`
+- Result: `mutant bonsai-arb-swap killed`; `dma: words=4608 cyc_stream=4800 cyc_busy=6545`; `monitor: words=4608 cyc_stream=4800`; `fallback: words=4608 cyc_stream=4800 cyc_busy=6545`; `errors: 11 rejected, 0 bus requests`; `fault-restart: 16 runs, 0 mismatches`; `shapes: 12 runs, 0 mismatches`. 8 tests passed.
+
+### Steps 9–12. Existing suite
+
+- Command: `make -C 5-soc lint`
+- Exit status: 0
+- Output: `results/t3/lint.log`
+- Result: `SimTop.sv: no warnings`.
+
+- Command: `make -C 5-soc test`
+- Exit status: 0
+- Output: `results/t3/test.log`
+- Result: 125 tests, 0 failed. `BonsaiDmaSpec` and `SocSpec` both passed.
+
+- Command: `make -C 5-soc test-riscv-tests`
+- Exit status: 0
+- Output: `results/t3/riscv-tests.log`
+- Result: Stall, Forward and EarlyBranch each passed rv32ui 40/40, rv32um 8/8, t3mi 9/9, t5bus 4/4.
+
+- Command: `make -C 5-soc act4`
+- Exit status: 0
+- Output: `results/t3/act4.log`
+- Result: `All 101 tests passed.`
+
+### Step 13. `dma.csv`
+
+- Source: the `dma:` line of the linear `stream` case.
+- Output: `results/t3/dma.csv`
+- Result: `words=4608`, `cyc_stream=4800`, `cyc_busy=6545`, `ratio=0.9600` (`4608/4800`). The tunable floor 0.9 holds; the threshold was not changed.
+
+### T3 fixed pass conditions
+
+1. Checkers stay quiet: `make -C 5-soc test` and `BonsaiDmaSpec` both exit 0.
+2. `lint` reports zero warnings; `test`, `test-riscv-tests` and `act4` pass.
+3. `errors`: every invalid descriptor sets `ERR` with 0 bus requests; the RAM-end buffer completes; injected `SLVERR` stops with `ERR`.
+4. `fault-restart` and `shapes` report 0 mismatches; `monitor:` equals the DMA counters.
+5. `mutant bonsai-arb-swap killed` is in `results/t3/dma-spec.log`.
+6. `WORDS / CYC_STREAM = 0.9600 >= 0.9`.
+
+T3 stops here, except the T4 `scores` stream pass. T4 is not started.

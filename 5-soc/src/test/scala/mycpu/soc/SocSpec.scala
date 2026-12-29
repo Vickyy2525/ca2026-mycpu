@@ -108,7 +108,7 @@ $body
       TopGen.firtoolOptions
     )
     val checkers = """(?m)^\s*Axi4LiteChecker(_\d+)?\s+\w+\s*\(""".r.findAllIn(verilog).size
-    val ports    = 2 + Axi4LiteXbar.ports(Soc.regions(1 << 16))
+    val ports    = 4 + Axi4LiteXbar.ports(Soc.regions(1 << 16))
     assert(checkers == ports, s"$checkers checkers for $ports interfaces")
     // the assertions are in the model, not in a layer file that the harness would not compile
     assert(verilog.contains("AXI4-Lite: AWVALID fell before AWREADY") && verilog.contains("$fatal"))

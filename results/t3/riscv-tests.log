@@ -1,0 +1,33 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'
+cd /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai && MUTANT= sbt -batch -Dmycpu.build=/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build "soc/testOnly mycpu.soc.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Homebrew Java 17.0.16)
+[info] loading settings for project ca2026-mycpu-bonsai-build from plugins.sbt...
+[info] loading project definition from /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/)
+[info] RiscvTestsSpec:
+[info] The SoC with the Stall pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info]   + t5bus: 4 of 4 passed 
+[info] The SoC with the Forward pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info]   + t5bus: 4 of 4 passed 
+[info] The SoC with the EarlyBranch pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info]   + t5bus: 4 of 4 passed 
+[info] Run completed in 1 minute, 22 seconds.
+[info] Total number of tests run: 3
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 85 s (0:01:25.0), completed 2026年12月27日 上午3:44:14
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'

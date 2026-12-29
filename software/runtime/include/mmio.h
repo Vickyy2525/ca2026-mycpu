@@ -57,6 +57,30 @@
 // changes nothing. Reads as VGA_STATUS_SWAP_PENDING.
 #define VGA_CTRL_SWAP (1u << 1)
 
+// Bonsai engine (T3): 32-bit registers at BONSAI_BASE. Reset is 0 except LSB =
+// 40 and OUT_SHIFT = 16. CTRL bit 0 starts a pass and is self-clearing.
+#define BONSAI_BASE 0x20200000u
+#define BONSAI_CTRL 0x00
+#define BONSAI_STATUS 0x04
+#define BONSAI_W_SIGNS 0x08
+#define BONSAI_W_SCALES 0x0c
+#define BONSAI_ACTS 0x10
+#define BONSAI_OUT 0x14
+#define BONSAI_ROWS 0x18
+#define BONSAI_COLS 0x1c
+#define BONSAI_LSB 0x20
+#define BONSAI_OUT_SHIFT 0x24
+#define BONSAI_QSUM0 0x28
+#define BONSAI_QSUM1 0x2c
+#define BONSAI_QSUM2 0x30
+#define BONSAI_QSUM3 0x34
+#define BONSAI_CYC_BUSY 0x38
+#define BONSAI_CYC_STREAM 0x3c
+#define BONSAI_CYC_STALL 0x40
+#define BONSAI_WORDS 0x44
+#define BONSAI_LSB_RESET 40u
+#define BONSAI_OUT_SHIFT_RESET 16u
+
 // Pixel (x, y), 0 <= x < VGA_WIDTH from the left and 0 <= y < VGA_HEIGHT from
 // the top, is a 4-bit palette index in word VGA_WORDS_PER_LINE * y + x / 8 of a
 // buffer, in bits [4 * (x % 8) + 3 : 4 * (x % 8)]: the leftmost of the 8 pixels

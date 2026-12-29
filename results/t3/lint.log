@@ -1,0 +1,5 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'
+  TOPGEN   soc/runMain mycpu.soc.Emit /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 syncRead=1 ramWait=0 bootRom=/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/sw/boot/boot.bin
+  LINT     /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen/SimTop.sv
+  LINT     /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/gen/SimTop.sv: no warnings
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'

@@ -1,0 +1,28 @@
+-rw-r--r--@ 1 chi  staff    544 Dec 27 01:50 results/t1/acts.bin
+-rw-r--r--@ 1 chi  staff   2048 Dec 27 01:50 results/t1/scales.bin
+-rw-r--r--@ 1 chi  staff  16384 Dec 27 01:50 results/t1/signs.bin
+56e97e35ba1f08c4fed0a43dba3b739ccc510e08
+ M .gitignore
+ M 5-soc/src/main/scala/mycpu/soc/Soc.scala
+ M 5-soc/src/test/scala/mycpu/soc/SocSpec.scala
+ M common/src/main/scala/mycpu/common/Sim.scala
+ D notes/T1-report-draft.md
+ D notes/T2-report-draft.md
+ D notes/T3-report-draft.md
+ D notes/T4-report-draft.md
+ D notes/T5-report-draft.md
+ M scripts/bench-xcheck.py
+ M software/Makefile
+ M software/programs/MANIFEST
+ M software/runtime/include/mmio.h
+?? .cursorrules
+?? 5-soc/src/main/scala/mycpu/soc/BonsaiDma.scala
+?? 5-soc/src/main/scala/mycpu/soc/BonsaiEngine.scala
+?? 5-soc/src/test/scala/mycpu/soc/BonsaiDmaSpec.scala
+?? 5-soc/src/test/scala/mycpu/soc/BonsaiEngineSpec.scala
+?? results/
+?? software/bonsai/
+?? software/programs/bonsai_naive/
+?? software/programs/bonsai_opt/
+?? software/programs/busbench/
+?? tools/bonsai/

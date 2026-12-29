@@ -33,7 +33,8 @@ import mycpu.singlecycle.Probes
   *   the VGA's negative-test knob ([[Vga]]): the picture that many pixels late
   * @param mutant
   *   a known bug for negative tests, of the masters ([[Axi4LiteMaster.mutants]]), the crossbar
-  *   ([[Axi4LiteXbar.mutants]]), the RAM ([[Axi4LiteRam.mutants]]), the VGA ([[Vga.mutants]]) or the UART ([[Uart.mutants]]); each
+  *   ([[Axi4LiteXbar.mutants]]), the RAM ([[Axi4LiteRam.mutants]]), the VGA ([[Vga.mutants]]), the UART ([[Uart.mutants]])
+  *   or the Bonsai DMA arbiter ([[BonsaiDma.mutants]]); each
   *   component takes the one that is its own. The core's (`PipelineConfig.mutants`) is
   *   `core.mutant`, see [[SocConfig.withMutant]]
   * @param obs
@@ -58,8 +59,8 @@ case class SocConfig(
 
   /** This configuration with the known bug `name`, if one is given (VER-04): of the masters
     * ([[Axi4LiteMaster.mutants]]), of the crossbar ([[Axi4LiteXbar.mutants]]), of the RAM
-    * ([[Axi4LiteRam.mutants]]), of the VGA ([[Vga.mutants]]), of the UART ([[Uart.mutants]]) or of the core
-    * (`PipelineConfig.mutants`).
+    * ([[Axi4LiteRam.mutants]]), of the VGA ([[Vga.mutants]]), of the UART ([[Uart.mutants]]), of the Bonsai DMA
+    * arbiter ([[BonsaiDma.mutants]]) or of the core (`PipelineConfig.mutants`).
     */
   def withMutant(name: Option[String]): SocConfig =
     name match {
@@ -75,7 +76,8 @@ object SocConfig {
 
   /** The bugs of the SoC's own components; any other name is the core's. */
   val mutants: Set[String] =
-    Axi4LiteMaster.mutants ++ Axi4LiteXbar.mutants ++ Axi4LiteRam.mutants ++ Vga.mutants ++ Uart.mutants
+    Axi4LiteMaster.mutants ++ Axi4LiteXbar.mutants ++ Axi4LiteRam.mutants ++ Vga.mutants ++ Uart.mutants ++
+      BonsaiDma.mutants
 }
 
 /** The SoC of T5 (T5-09), as the Verilator harness (`sim/main.cpp`) and `CoSim2` drive it: T4's
@@ -168,7 +170,19 @@ class Soc(val config: SocConfig) extends SimTop {
 
   val ram = Module(new Axi4LiteRam(ramWords, config.syncRead, config.ramWait, config.mutantOf(Axi4LiteRam.mutants)))
   ram.io.i <> slave(Soc.Ram, Axi4LiteXbar.I)
-  ram.io.d <> slave(Soc.Ram, Axi4LiteXbar.D)
+  val bonsai = Module(new BonsaiDma(MemMap.ramBase, config.ramBytes, config.mutantOf(BonsaiDma.mutants)))
+  device(Soc.Bonsai, bonsai.io.port)
+  val ramArb = Module(new Axi4LiteArbiter)
+  if (config.mutant.contains("bonsai-arb-swap")) {
+    ramArb.io.high <> bonsai.io.axi
+    ramArb.io.low <> slave(Soc.Ram, Axi4LiteXbar.D)
+  } else {
+    ramArb.io.high <> slave(Soc.Ram, Axi4LiteXbar.D)
+    ramArb.io.low <> bonsai.io.axi
+  }
+  ram.io.d <> ramArb.io.slave
+  Axi4LiteChecker(bonsai.io.axi)
+  Axi4LiteChecker(ramArb.io.slave, 2)
   ram.io.load := io.load
   ram.io.seed.foreach(_ := config.ramSeed.U)
 
@@ -213,6 +227,7 @@ object Soc {
   val Vga     = 4
   val Phone   = 5
   val Ram     = 6
+  val Bonsai  = 7
 
   /** The `bus` probe group: the five channels of `axi`, the data master's interface, as they are. */
   def busProbe(axi: Axi4LiteIO): ObsBus = {
@@ -245,7 +260,8 @@ object Soc {
     Region(MemMap.simCtrlBase, MemMap.simCtrlSize),
     Region(MemMap.vgaBase, MemMap.vgaSize),
     Region(MemMap.phoneBase, MemMap.phoneSize),
-    Region(MemMap.ramBase, ramBytes.toLong, perMaster = true)
+    Region(MemMap.ramBase, ramBytes.toLong, perMaster = true),
+    Region(MemMap.bonsaiBase, MemMap.bonsaiSize)
   )
 
   /** Where `make -C software boot` puts the boot ROM image: `<build>/sw/boot/boot.bin`, with the

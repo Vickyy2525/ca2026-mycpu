@@ -1,0 +1,27 @@
+make: Entering directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'
+  VERILATE /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+make -C /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/tests/act4 run TASK=5 SIM=/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/Vsim VARIANT=forward
+make[1]: Entering directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/tests/act4'
+
+══════ mycpu-t5-forward ══════
+  Running ELFs from: /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/act4/run/mycpu-t5-forward/elfs
+  Using command: SIM="/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/t5-forward/Vsim" MAX_CYCLES=50000000 SIM_ARGS="" "/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/tests/act4/run_one.sh" <elf_path>
+  Overall summary available at: /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/act4/run/mycpu-t5-forward/summary.log
+
+  RESULT: All 101 tests passed.
+  suite            expected      ran   passed
+  ExceptionsSm            4        4        4
+  I                      39       39       39
+  InterruptsSm            7        7        7
+  M                       8        8        8
+  Sm                     28       28       28
+  Zicntr                  2        2        2
+  Zicsr                   6        6        6
+  Zifencei                1        1        1
+  Zihpm                   2        2        2
+  Zmmul                   4        4        4
+  PASS: 101 tests in 10 suites
+  summary: /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/build/act4/run/mycpu-t5-forward/summary.log
+make[1]: Leaving directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/tests/act4'
+make: Leaving directory '/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc'

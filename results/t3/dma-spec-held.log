@@ -1,0 +1,18 @@
+[info] welcome to sbt 1.13.1 (Homebrew Java 17.0.16)
+[info] loading settings for project ca2026-mycpu-bonsai-build from plugins.sbt...
+[info] loading project definition from /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/)
+[info] compiling 1 Scala source to /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc/target/scala-2.13/classes ...
+[info] done compiling
+[info] compiling 1 Scala source to /Users/chi/NCKU/115-1/CA/Term-Project/ca2026-mycpu-bonsai/5-soc/target/scala-2.13/test-classes ...
+[info] done compiling
+[info] BonsaiDmaSpec:
+[info] BonsaiDma
+[info] - should hold the write channel for the DMA until its B when the CPU store arrives
+[info] Run completed in 41 seconds, 750 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 64 s (0:01:04.0), completed 2026年12月27日 上午2:37:24
